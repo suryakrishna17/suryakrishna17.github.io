@@ -2,282 +2,352 @@
   "use strict";
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* 1. Splash Preloader */
-  const loader = document.getElementById("gr-loader");
-  if (loader) {
-    const dismiss = () => loader.classList.add("is-done");
-    if (reducedMotion) {
-      dismiss();
-    } else {
-      window.setTimeout(dismiss, 700);
-    }
-  }
+  /* -------------------------------------------------------------------------
+     1. Cooth × Minoic Dual-Layer Interactive Custom Cursor
+        (Concentric filled core + trailing outer stroke ring + hover labels)
+     ------------------------------------------------------------------------- */
+  const dot = document.getElementById("cursor-dot");
+  const ring = document.getElementById("cursor-ring");
+  const label = document.getElementById("cursor-label");
 
-  /* 2. Flicker-in Nav Tagline */
-  const tagline = document.getElementById("nav-tagline");
-  if (tagline) {
-    const text = tagline.textContent.trim();
-    tagline.textContent = "";
-    const chars = [...text].map((ch) => {
-      const span = document.createElement("span");
-      span.className = "tg-ch";
-      span.textContent = ch === " " ? "\u00a0" : ch;
-      tagline.appendChild(span);
-      return span;
-    });
+  if (finePointer && dot && ring && label) {
+    let targetX = -100;
+    let targetY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let active = false;
 
-    if (reducedMotion) {
-      chars.forEach((c) => c.classList.add("is-lit"));
-    } else {
-      chars.forEach((c, idx) => {
-        const delay = 450 + Math.random() * 480 + idx * 14;
-        window.setTimeout(() => c.classList.add("is-lit"), delay);
-      });
-    }
-  }
-
-  /* 3. Typewriter Hero Heading with Blinking Cursor */
-  const heroHeading = document.getElementById("hero-heading");
-  if (heroHeading) {
-    const fullText = heroHeading.dataset.text || heroHeading.textContent.trim();
-    const cursor = document.createElement("span");
-    cursor.className = "hero-cursor";
-    cursor.setAttribute("aria-hidden", "true");
-
-    if (reducedMotion) {
-      heroHeading.textContent = fullText;
-      heroHeading.appendChild(cursor);
-    } else {
-      heroHeading.textContent = "";
-      const textNode = document.createTextNode("");
-      heroHeading.appendChild(textNode);
-      heroHeading.appendChild(cursor);
-
-      let i = 0;
-      const step = () => {
-        i += 1;
-        textNode.textContent = fullText.slice(0, i);
-        if (i < fullText.length) {
-          window.setTimeout(step, 24);
-        }
-      };
-      window.setTimeout(step, 520);
-    }
-  }
-
-  /* 4. Live Clock inside Card 01 */
-  const clockEl = document.getElementById("live-clock");
-  const tickClock = () => {
-    if (!clockEl) return;
-    const now = new Date();
-    clockEl.textContent = now.toTimeString().slice(0, 8);
-  };
-  tickClock();
-  window.setInterval(tickClock, 1000);
-
-  /* 5. Auto-Hide Sticky Navbar on Scroll Down */
-  const navbar = document.getElementById("navbar");
-  let lastY = window.scrollY;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!navbar || document.body.classList.contains("no-scroll")) return;
-      const y = window.scrollY;
-      if (y > 140 && y > lastY + 4) {
-        navbar.classList.add("gn-hidden");
-      } else if (y < lastY - 4 || y < 80) {
-        navbar.classList.remove("gn-hidden");
+    const enableCursor = () => {
+      if (!active) {
+        active = true;
+        document.body.classList.add("has-custom-cursor");
       }
-      lastY = y;
-    },
-    { passive: true }
-  );
-
-  /* 6. Diagonal Clip-Path Menu Drawer */
-  const menuToggle = document.getElementById("menu-toggle");
-  const menuClose = document.getElementById("menu-close");
-  const menuPanel = document.getElementById("gm-panel");
-  const menuBackdrop = document.getElementById("gm-backdrop");
-
-  const setMenuOpen = (open) => {
-    if (!menuPanel || !menuToggle || !menuBackdrop) return;
-    menuPanel.classList.toggle("is-open", open);
-    menuPanel.setAttribute("aria-hidden", String(!open));
-    menuToggle.setAttribute("aria-expanded", String(open));
-    menuBackdrop.hidden = !open;
-    document.body.classList.toggle("no-scroll", open);
-    if (navbar && open) navbar.classList.remove("gn-hidden");
-    if (open) menuClose?.focus();
-    else menuToggle.focus();
-  };
-
-  menuToggle?.addEventListener("click", () => {
-    const isOpen = menuPanel?.classList.contains("is-open");
-    setMenuOpen(!isOpen);
-  });
-  menuClose?.addEventListener("click", () => setMenuOpen(false));
-  menuBackdrop?.addEventListener("click", () => setMenuOpen(false));
-  menuPanel?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setMenuOpen(false));
-  });
-
-  /* 7. Kinetic Wave Particle Canvas + Horizontal Row Drift */
-  const canvas = document.getElementById("wave-canvas");
-  const wvRows = [...document.querySelectorAll(".wv-row")];
-  if (canvas && !reducedMotion) {
-    const ctx = canvas.getContext("2d");
-    let width = 0;
-    let height = 0;
-    let t = 0;
-
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const draw = () => {
-      t += 0.012;
-      ctx.clearRect(0, 0, width, height);
-      const cols = 38;
-      const rows = 9;
-      for (let r = 0; r < rows; r += 1) {
-        const yBase = (r / (rows - 1)) * (height * 0.78) + height * 0.12;
-        ctx.beginPath();
-        for (let c = 0; c <= cols; c += 1) {
-          const x = (c / cols) * width;
-          const wave =
-            Math.sin(c * 0.36 + t + r * 0.45) * 16 +
-            Math.cos(c * 0.18 - t * 0.7) * 8;
-          const y = yBase + wave;
-          if (c === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType !== "mouse") return;
+        enableCursor();
+        targetX = e.clientX;
+        targetY = e.clientY;
+        dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+
+        if (reducedMotion) {
+          ring.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
         }
-        ctx.strokeStyle =
-          r % 3 === 0 ? "rgba(145, 228, 186, 0.28)" : "rgba(255, 255, 255, 0.1)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-      window.requestAnimationFrame(draw);
-    };
-
-    resize();
-    window.addEventListener("resize", resize);
-    draw();
-  }
-
-  if (wvRows.length && !reducedMotion) {
-    const updateDrift = () => {
-      const section = wvRows[0].parentElement;
-      const rect = section.getBoundingClientRect();
-      const progress = Math.max(
-        -1,
-        Math.min(1, (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight)
-      );
-      const driftMax = window.innerWidth < 768 ? 8 : 28;
-      wvRows.forEach((row) => {
-        const dir = Number(row.dataset.dir || 1);
-        row.style.transform = `translateX(${(progress * driftMax * dir).toFixed(2)}px)`;
-      });
-    };
-    window.addEventListener("scroll", updateDrift, { passive: true });
-    updateDrift();
-  }
-
-  /* 8. Touch-Friendly Scroll Highlight for Stat Cards */
-  const isTouch = window.matchMedia("(hover: none)").matches;
-  if (isTouch && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          entry.target.classList.toggle("is-lit", entry.isIntersecting);
-        });
       },
-      { threshold: 0.65 }
+      { passive: true }
     );
-    document.querySelectorAll(".data-card").forEach((card) => observer.observe(card));
+
+    window.addEventListener("pointerdown", () => document.body.classList.add("cursor-down"));
+    window.addEventListener("pointerup", () => document.body.classList.remove("cursor-down"));
+    document.addEventListener("mouseleave", () => document.body.classList.remove("has-custom-cursor"));
+    document.addEventListener("mouseenter", () => {
+      if (active) document.body.classList.add("has-custom-cursor");
+    });
+
+    const interactiveSelector = "a, button, [data-cursor]";
+    document.addEventListener("pointerover", (e) => {
+      const target = e.target.closest(interactiveSelector);
+      if (!target) return;
+      const text = target.getAttribute("data-cursor");
+      if (target.id === "showcase-preview" || target.classList.contains("process-col")) {
+        document.body.classList.add("cursor-reticle");
+        document.body.classList.remove("cursor-hover");
+        label.textContent = text || "";
+      } else {
+        document.body.classList.add("cursor-hover");
+        document.body.classList.remove("cursor-reticle");
+        label.textContent = text || "VIEW";
+      }
+    });
+
+    document.addEventListener("pointerout", (e) => {
+      const target = e.target.closest(interactiveSelector);
+      if (!target) return;
+      if (!e.relatedTarget || !e.relatedTarget.closest(interactiveSelector)) {
+        document.body.classList.remove("cursor-hover", "cursor-reticle");
+        label.textContent = "";
+      }
+    });
+
+    if (!reducedMotion) {
+      const tick = () => {
+        ringX += (targetX - ringX) * 0.16;
+        ringY += (targetY - ringY) * 0.16;
+        ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
+        window.requestAnimationFrame(tick);
+      };
+      tick();
+    }
   }
 
-  /* 9. Project Category Filter */
-  const filterBtns = [...document.querySelectorAll(".filter-btn")];
-  const ocCards = [...document.querySelectorAll(".oc-card")];
+  /* -------------------------------------------------------------------------
+     2. Adaptive Pill Header Theme (dark vs light section behind header)
+     ------------------------------------------------------------------------- */
+  const header = document.getElementById("site-header");
+  const themedSections = [...document.querySelectorAll("section[id]")];
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const filter = btn.dataset.filter;
-      filterBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", String(active));
-      });
-      ocCards.forEach((card) => {
-        const cats = (card.dataset.cat || "").split(/\s+/);
-        const match = filter === "all" || cats.includes(filter);
-        card.classList.toggle("is-hidden", !match);
-      });
-    });
-  });
-
-  /* 10. Expandable Chamfered Case-Study Accordions */
-  ocCards.forEach((card) => {
-    const trigger = card.querySelector(".oc-trigger");
-    const body = card.querySelector(".oc-body");
-    if (!trigger || !body) return;
-
-    trigger.addEventListener("click", () => {
-      const willOpen = !card.classList.contains("is-open");
-
-      // Collapse sibling cards for clean single-focus reading
-      ocCards.forEach((other) => {
-        if (other !== card && other.classList.contains("is-open")) {
-          other.classList.remove("is-open");
-          other.querySelector(".oc-trigger")?.setAttribute("aria-expanded", "false");
-          const otherBody = other.querySelector(".oc-body");
-          if (otherBody) otherBody.hidden = true;
-        }
-      });
-
-      card.classList.toggle("is-open", willOpen);
-      trigger.setAttribute("aria-expanded", String(willOpen));
-      body.hidden = !willOpen;
-    });
-  });
-
-  /* 11. Frosted Console Modal */
-  const csBackdrop = document.getElementById("cs-backdrop");
-  const csClose = document.getElementById("cs-close");
-  const openTriggers = [
-    document.getElementById("open-console"),
-    document.getElementById("footer-apps-btn"),
-  ].filter(Boolean);
-
-  const setModalOpen = (open) => {
-    if (!csBackdrop) return;
-    csBackdrop.hidden = !open;
-    document.body.classList.toggle("no-scroll", open);
-    if (open) csClose?.focus();
+  const syncHeaderTheme = () => {
+    if (!header) return;
+    const probeY = 60;
+    let onDark = true;
+    for (const sec of themedSections) {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= probeY && rect.bottom >= probeY) {
+        onDark = sec.classList.contains("cad-dark") || sec.classList.contains("section-difference");
+        break;
+      }
+    }
+    header.classList.toggle("is-on-dark", onDark);
+    header.classList.toggle("is-on-light", !onDark);
   };
 
-  openTriggers.forEach((el) => el.addEventListener("click", () => setModalOpen(true)));
-  csClose?.addEventListener("click", () => setModalOpen(false));
-  csBackdrop?.addEventListener("click", (e) => {
-    if (e.target === csBackdrop) setModalOpen(false);
+  window.addEventListener("scroll", syncHeaderTheme, { passive: true });
+  syncHeaderTheme();
+
+  /* -------------------------------------------------------------------------
+     3. CAD Blueprint Grid Toggle (Cooth Mode Switch)
+     ------------------------------------------------------------------------- */
+  const modeSwitch = document.getElementById("mode-switch");
+  modeSwitch?.addEventListener("click", () => {
+    const enabled = document.body.classList.toggle("theme-cad");
+    modeSwitch.setAttribute("aria-checked", String(enabled));
   });
 
-  /* Escape key closes drawer or modal */
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      if (csBackdrop && !csBackdrop.hidden) setModalOpen(false);
-      else if (menuPanel?.classList.contains("is-open")) setMenuOpen(false);
+  /* -------------------------------------------------------------------------
+     4. Mobile Drawer
+     ------------------------------------------------------------------------- */
+  const mobileBtn = document.getElementById("mobile-menu-btn");
+  const mobileDrawer = document.getElementById("mobile-drawer");
+  const setMobileOpen = (open) => {
+    if (!mobileBtn || !mobileDrawer) return;
+    mobileDrawer.classList.toggle("is-open", open);
+    mobileDrawer.setAttribute("aria-hidden", String(!open));
+    mobileBtn.setAttribute("aria-expanded", String(open));
+  };
+
+  mobileBtn?.addEventListener("click", () => {
+    setMobileOpen(!mobileDrawer?.classList.contains("is-open"));
+  });
+  mobileDrawer?.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => setMobileOpen(false));
+  });
+
+  /* -------------------------------------------------------------------------
+     5. Minoic Hero Reticle Telemetry Cycling
+     ------------------------------------------------------------------------- */
+  const readout = document.getElementById("reticle-readout");
+  const readouts = [
+    "Observing… 86 features",
+    "VeriScope · 24 rules active",
+    "JavaHire · 0 web asset files",
+    "SpeakSense · 23 ms Praat F0",
+    "ESP32 · Isolation Forest OK",
+  ];
+  let rIdx = 0;
+  if (readout && !reducedMotion) {
+    window.setInterval(() => {
+      rIdx = (rIdx + 1) % readouts.length;
+      readout.textContent = readouts[rIdx];
+    }, 3200);
+  }
+
+  /* -------------------------------------------------------------------------
+     6. Selected Work Interactive Showcase (Cooth List × Minoic Preview Card)
+     ------------------------------------------------------------------------- */
+  const PROJECTS = {
+    veriscope: {
+      idx: "01",
+      eyebrow: "SIH26261 · REGULATORY AI",
+      metric: "24",
+      unit: "rules",
+      title: "Evidence-grounded AI copilot for AICTE institutional validation.",
+      desc: "Eliminates manual cross-checking across Land Deeds, Fire Safety NOCs, Building Certificates, and Affiliation Orders using multi-tier spatial OCR (pdfplumber → Tesseract → Groq Vision fallback), 24 deterministic APH 2024–27 rules with exact bounding-box provenance, prompt-injection defense, and a SHA-256 hash-chained Merkle audit trail.",
+      tags: ["Python 3.12", "React 19", "TypeScript", "Docker", "153 Tests"],
+      meta1: "Lead Systems & AI Engineer",
+      meta2: "Hard-gated human approval",
+      live: "https://veriscope-pi.vercel.app",
+      repo: "https://github.com/suryakrishna17/Veriscope",
+    },
+    speaksense: {
+      idx: "02",
+      eyebrow: "CLINICAL DSP · V3.2",
+      metric: "99+",
+      unit: "languages",
+      title: "Universal speech diagnostic engine & acoustic telemetry studio.",
+      desc: "Extracts 86 language-agnostic vocal biomarkers (true dB shimmer, jitter, HNR, F0 contours, formants, MFCCs, SNR) in under 0.5 s within Render Free's 512 MB RAM budget. v3.2 adds SHA-256 caching, Redis async workers, optional Postgres store, Prometheus metrics, Groq Whisper ASR + English translation, and 5 speaker-disjoint ML ensembles.",
+      tags: ["FastAPI", "Praat C++", "Groq Whisper", "Redis", "React 19"],
+      meta1: "23 ms pitch vs 5.16 s librosa",
+      meta2: "96.6% age · 92.5% gender CV",
+      live: "https://speak-sense-eight.vercel.app",
+      repo: "https://github.com/suryakrishna17/SpeakSense",
+    },
+    javahire: {
+      idx: "03",
+      eyebrow: "PURE JVM · FULL-STACK",
+      metric: "65",
+      unit: "Java files",
+      title: "100% pure-Java job portal with zero HTML, CSS, or JS files.",
+      desc: "Built completely inside Java 25 LTS with a custom XSS-safe HTML5 AST DSL (Html.java), Java-served stylesheets and SVG icons, Virtual Threads, live multi-API job aggregation across 12 categories, BCrypt(12), magic-byte upload checks, Flyway + Neon PostgreSQL 18, RFC 7807 errors, and OpenAPI 3.1 Swagger UI.",
+      tags: ["Java 25 LTS", "Spring Boot 4", "PostgreSQL 18", "Flyway", "OpenAPI 3.1"],
+      meta1: "Virtual Threads runtime",
+      meta2: "0 .html / .css / .js files",
+      live: "https://javahire-job-portal.onrender.com",
+      repo: "https://github.com/suryakrishna17/JavaHire",
+    },
+    astrum: {
+      idx: "04",
+      eyebrow: "EDGE · WORKERS AI",
+      metric: "337",
+      unit: "bindus",
+      title: "Dual-tradition astrology & 78-card tarot observatory.",
+      desc: "Combines JPL/VSOP87 ephemeris calculations across Western Tropical (Whole Sign, Placidus, 90-day transit peaks) and Vedic Sidereal (D1/D9/D10/SR Kundli, 3-level Vimshottari Dasha, 337-bindu Ashtakavarga, Panchang, Kundli Milan) with Cloudflare Workers AI streaming, historical-DST geocoding, and SSRF/CSP hardening.",
+      tags: ["React 19", "TypeScript", "Cloudflare Workers", "Workers AI", "Tailwind v4"],
+      meta1: "astronomy-engine math core",
+      meta2: "Multi-provider AI + local fallback",
+      live: "https://astrumoracle.sk17.workers.dev",
+      repo: "https://github.com/suryakrishna17/AstrumOracle",
+    },
+    evguard: {
+      idx: "05",
+      eyebrow: "EDGE-AI · SDG 7",
+      metric: "ESP32",
+      unit: "C++",
+      title: "EV battery monitoring & dual-paradigm fault diagnosis.",
+      desc: "5th-semester BMSCE mini project (with Saachi R Katti, Rohan Raghu Prasad & Rudra Singh, guided by Dr. Umadevi V). Pairs a zero-dependency C++ Isolation Forest header on ESP32 (verified for bit-level parity) with server-side Random Forest & XGBoost 6-class diagnostics, live Wi-Fi/Serial BMS telemetry, and a 24-page LaTeX/PDF report.",
+      tags: ["ESP32 C++", "FastAPI", "XGBoost", "Isolation Forest", "React 19"],
+      meta1: "6 fault classes · 240 rows",
+      meta2: "Guarded unsupervised retraining",
+      live: null,
+      repo: "https://github.com/suryakrishna17/Mini_Project",
+    },
+    resqnet: {
+      idx: "06",
+      eyebrow: "DISASTER RESPONSE · APK",
+      metric: "SOS",
+      unit: "8 types",
+      title: "Cross-platform offline-first emergency coordination network.",
+      desc: "Convertible to an Android APK via Capacitor v7. Supports one-tap & voice-triggered SOS ('Send SOS', 'Find shelter', 'Call ambulance'), Leaflet/OpenStreetMap hazard layers, crowdsourced hazard voting, Low Power Mode, EN/HI/TA switching, offline queue auto-sync, rule-based first-aid chat, and simulated damage-severity workflow.",
+      tags: ["React 18", "Leaflet", "Capacitor v7", "Firebase / FCM", "Offline Sync"],
+      meta1: "EN / HI / TA multilingual",
+      meta2: "Optional Firestore + FCM",
+      live: null,
+      repo: "https://github.com/suryakrishna17/ResQNet",
+    },
+  };
+
+  const scItems = [...document.querySelectorAll(".sc-item")];
+  const spEyebrow = document.getElementById("sp-eyebrow");
+  const spMetric = document.getElementById("sp-metric");
+  const spWatermark = document.getElementById("sp-watermark");
+  const spTitle = document.getElementById("sp-title");
+  const spDesc = document.getElementById("sp-desc");
+  const spTags = document.getElementById("sp-tags");
+  const spMeta1 = document.getElementById("sp-meta-1");
+  const spMeta2 = document.getElementById("sp-meta-2");
+  const spLive = document.getElementById("sp-live");
+  const spRepo = document.getElementById("sp-repo");
+
+  const selectProject = (id) => {
+    const p = PROJECTS[id];
+    if (!p) return;
+
+    scItems.forEach((btn) => {
+      const active = btn.dataset.id === id;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+
+    if (spEyebrow) spEyebrow.textContent = p.eyebrow;
+    if (spWatermark) spWatermark.textContent = p.idx;
+    if (spTitle) spTitle.textContent = p.title;
+    if (spDesc) spDesc.textContent = p.desc;
+    if (spMeta1) spMeta1.textContent = p.meta1;
+    if (spMeta2) spMeta2.textContent = p.meta2;
+
+    if (spMetric) {
+      spMetric.textContent = "";
+      spMetric.appendChild(document.createTextNode(p.metric + " "));
+      const sm = document.createElement("small");
+      sm.textContent = p.unit;
+      spMetric.appendChild(sm);
     }
+
+    if (spTags) {
+      spTags.textContent = "";
+      p.tags.forEach((tag) => {
+        const span = document.createElement("span");
+        span.className = "tag-pill";
+        span.textContent = tag;
+        spTags.appendChild(span);
+      });
+    }
+
+    if (spLive) {
+      if (p.live) {
+        spLive.href = p.live;
+        spLive.style.display = "inline-flex";
+      } else {
+        spLive.style.display = "none";
+      }
+    }
+    if (spRepo) spRepo.href = p.repo;
+  };
+
+  scItems.forEach((btn) => {
+    btn.addEventListener("click", () => selectProject(btn.dataset.id));
   });
 
-  /* 12. Toast + Copy Email Helper */
+  /* Filter pills */
+  const filterPills = [...document.querySelectorAll(".fpill")];
+  filterPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const filter = pill.dataset.filter;
+      filterPills.forEach((p) => {
+        const active = p === pill;
+        p.classList.toggle("is-active", active);
+        p.setAttribute("aria-selected", String(active));
+      });
+
+      let firstVisible = null;
+      scItems.forEach((btn) => {
+        const cats = (btn.dataset.cat || "").split(/\s+/);
+        const match = filter === "all" || cats.includes(filter);
+        btn.classList.toggle("is-hidden", !match);
+        if (match && !firstVisible) firstVisible = btn;
+      });
+
+      const activeHidden = scItems.find((b) => b.classList.contains("is-active") && b.classList.contains("is-hidden"));
+      if (activeHidden && firstVisible) selectProject(firstVisible.dataset.id);
+    });
+  });
+
+  /* -------------------------------------------------------------------------
+     7. Cooth FAQ / Experience Accordion
+     ------------------------------------------------------------------------- */
+  const faqItems = [...document.querySelectorAll(".faq-item")];
+  faqItems.forEach((item) => {
+    const q = item.querySelector(".faq-q");
+    q?.addEventListener("click", () => {
+      const willOpen = !item.classList.contains("is-open");
+      faqItems.forEach((other) => {
+        if (other !== item) {
+          other.classList.remove("is-open");
+          other.querySelector(".faq-q")?.setAttribute("aria-expanded", "false");
+        }
+      });
+      item.classList.toggle("is-open", willOpen);
+      q.setAttribute("aria-expanded", String(willOpen));
+    });
+  });
+
+  /* -------------------------------------------------------------------------
+     8. Copy Email Helper + Toast
+     ------------------------------------------------------------------------- */
   const toast = document.getElementById("toast");
   let toastTimer;
   const showToast = (msg) => {
@@ -288,17 +358,16 @@
     toastTimer = window.setTimeout(() => toast.classList.remove("is-show"), 2600);
   };
 
-  const copyEmail = async (e) => {
-    if (e) e.preventDefault();
+  const copyEmail = async () => {
     const email = "suryakrishnalko@gmail.com";
     try {
       await navigator.clipboard.writeText(email);
-      showToast(`COPIED: ${email}`);
+      showToast(`COPIED · ${email}`);
     } catch {
       window.location.href = `mailto:${email}`;
     }
   };
 
   document.getElementById("copy-email-btn")?.addEventListener("click", copyEmail);
-  document.getElementById("copy-email-link")?.addEventListener("click", copyEmail);
+  document.getElementById("copy-email-top")?.addEventListener("click", copyEmail);
 })();

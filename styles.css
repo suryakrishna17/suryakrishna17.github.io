@@ -448,7 +448,7 @@ body.theme-cad .cad-light {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
-  min-height: 38px;
+  min-height: 44px;
 }
 
 .site-header.is-on-light .brand-plate {
@@ -597,9 +597,16 @@ body.theme-cad .cad-light {
 .mobile-drawer-meta {
   display: flex;
   gap: 20px;
+  flex-wrap: wrap;
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--orange);
+}
+
+.mobile-drawer-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 /* ---------- 1. HERO (Minoic CAD + Reticle + Cooth Serif + Side Rails) ---------- */
@@ -834,6 +841,9 @@ body.theme-cad .cad-light {
 }
 
 .link-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--font-mono);
   font-size: 12.5px;
   color: var(--plum);
@@ -1566,8 +1576,9 @@ body.theme-cad .cad-light {
 }
 
 .mc-row strong {
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .mc-btn-row {
@@ -1578,7 +1589,7 @@ body.theme-cad .cad-light {
 
 .mc-app {
   display: grid;
-  grid-template-columns: 30px 1fr auto;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
   gap: 12px;
   align-items: center;
   padding: 14px 12px;
@@ -1586,6 +1597,7 @@ body.theme-cad .cad-light {
   border: 1px solid rgba(23, 35, 44, 0.24);
   background: rgba(255, 255, 255, 0.42);
   color: #111820;
+  min-width: 0;
   transition: background 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
@@ -1599,6 +1611,8 @@ body.theme-cad .cad-light {
   font-family: var(--font-mono);
   font-size: 11px;
   opacity: 0.72;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .mc-app:hover {
@@ -1673,11 +1687,14 @@ body.theme-cad .cad-light {
 .footer-nav-col {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 2px;
   min-width: 160px;
 }
 
 .footer-nav-col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 15px;
   opacity: 0.9;
   transition: opacity 160ms ease, transform 160ms ease;
@@ -1720,6 +1737,13 @@ body.theme-cad .cad-light {
 .footer-socials {
   display: flex;
   gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .footer-socials a:hover {
@@ -1799,16 +1823,42 @@ body.theme-cad .cad-light {
   }
 
   .hero {
-    padding: 124px 16px 96px;
+    gap: 24px;
+    padding: 104px 16px 76px;
   }
 
   .hero-reticle {
-    height: 78px;
-    margin-top: 12px;
+    height: 70px;
+    margin-top: 8px;
   }
 
   .hero-content {
     margin-top: 0;
+  }
+
+  .hero .eyebrow {
+    font-size: 11px;
+    justify-content: center;
+    text-align: center;
+    gap: 7px;
+  }
+
+  .hero .eyebrow-dot {
+    flex-shrink: 0;
+  }
+
+  .hero-title {
+    margin-top: 16px;
+    font-size: clamp(36px, 10.5vw, 48px);
+  }
+
+  .hero-lead {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    margin-top: 24px;
   }
 
   .stat-row {
@@ -1850,12 +1900,24 @@ body.theme-cad .cad-light {
     gap: 12px;
   }
 
+  .mc-contact-panel {
+    padding: 12px;
+  }
+
+  .mc-direct,
+  .mc-live-apps {
+    padding: 16px;
+  }
+
   .mc-app {
-    grid-template-columns: 28px 1fr;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 3px 8px;
+    padding: 12px;
   }
 
   .mc-app small {
     grid-column: 2;
+    font-size: 10.5px;
   }
 
   .footer-shell {

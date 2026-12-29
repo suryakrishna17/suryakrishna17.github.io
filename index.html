@@ -5,755 +5,474 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'self' mailto:; object-src 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Surya Krishna — Agentic AI, Edge Telemetry &amp; Pure-JVM Systems</title>
-  <meta name="description" content="Portfolio of Surya Krishna — B.E. CSE at BMSCE (9.5 CGPA), Ex-Intern at Siemens (SIRP), President at CodeIO. Engineering agentic AI, clinical speech DSP, edge-AI, and pure-JVM systems." />
+  <title>Surya Krishna — Software &amp; AI/ML Engineer</title>
+  <meta name="description" content="Portfolio of Surya Krishna — B.E. CSE at BMSCE (9.5 CGPA), Ex-Intern at Siemens (SIRP), President at CodeIO. Agentic AI, speech DSP, edge-AI, and pure-JVM systems." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="theme-cad">
-  <!-- Once-per-session Minimalist Preloader -->
-  <div class="intro-loader" id="intro-loader" aria-hidden="true">
-    <div class="intro-inner">
-      <div class="intro-code">SK // 2026</div>
-      <div class="intro-motto">Build with empathy. <em>Ship hardened systems.</em></div>
-      <div class="intro-bar"><span class="intro-bar-fill"></span></div>
-    </div>
-  </div>
-
-  <!-- Top Scroll Progress Hairline -->
+<body>
+  <!-- Scroll progress hairline -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Custom Cooth × Minoic Dual-Layer Interactive Cursor -->
-  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
-    <span class="cursor-label" id="cursor-label"></span>
-  </div>
+  <!-- Minimal dual-layer cursor (desktop fine pointer only) -->
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
 
-  <!-- Floating Adaptive Pill Navbar (Cooth pill + Minoic plate aesthetic) -->
-  <header class="site-header is-on-dark" id="site-header">
-    <div class="header-inner">
-      <a href="#hero" class="brand-plate" data-cursor="TOP">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-word">SURYA KRISHNA</span>
+  <!-- Sticky compact header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge" aria-hidden="true">SK</span>
+        <span class="brand-name">Surya Krishna</span>
       </a>
 
-      <nav class="header-nav" aria-label="Primary navigation">
-        <a href="#process" class="nav-pill">Process</a>
-        <a href="#work" class="nav-pill">Selected Work</a>
-        <a href="#experience" class="nav-pill">Experience</a>
-        <a href="#contact" class="nav-pill">Contact</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#stack">Stack</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="nav-btn" id="nav-now-btn">Now</button>
       </nav>
 
-      <div class="header-controls">
-        <button class="mode-switch" id="mode-switch" type="button" role="switch" aria-checked="true" aria-label="Toggle CAD blueprint grid mode" data-cursor="MODE">
-          <span class="mode-label">CAD</span>
-          <span class="mode-track"><span class="mode-thumb"></span></span>
-        </button>
-        <a href="#contact" class="ui-btn ui-btn-cta" data-cursor="TALK">
-          <span>Let&apos;s talk</span>
-          <span class="btn-arrow" aria-hidden="true">↗</span>
-        </a>
-        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
-          <span></span><span></span>
-        </button>
-      </div>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <button type="button" class="mobile-menu-btn-link" id="mobile-now-btn">Now</button>
     </div>
   </header>
 
-  <!-- Mobile Navigation Sheet -->
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-    <div class="mobile-drawer-links">
-      <a href="#about">Overview</a>
-      <a href="#process">Process</a>
-      <a href="#work">Selected Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <div class="mobile-drawer-meta">
-      <a href="https://github.com/suryakrishna17" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/surya-krishna17" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-      <a href="mailto:suryakrishnalko@gmail.com">Email ↗</a>
-    </div>
-  </div>
-
-  <main>
-    <!-- 1. HERO: Minoic Dark CAD Grid + CV Reticle + Cooth Editorial Serif & Hairline Side Rails -->
-    <section class="hero cad-dark" id="hero">
-      <div class="hero-rails" aria-hidden="true">
-        <div class="hero-rail hero-rail-left"></div>
-        <div class="hero-rail hero-rail-right"></div>
-      </div>
-
-      <!-- Subtle floating warm atmospheric glow (Cooth nod) -->
-      <div class="hero-atmosphere" aria-hidden="true"></div>
-
-      <!-- Minoic CV Reticle & Signal-Orange Telemetry Chips -->
-      <div class="hero-reticle" id="hero-reticle" aria-hidden="true">
-        <div class="reticle-box" data-cursor="SCAN">
-          <div class="reticle-grid"></div>
-          <span class="reticle-corner rc-tl"></span>
-          <span class="reticle-corner rc-tr"></span>
-          <span class="reticle-corner rc-bl"></span>
-          <span class="reticle-corner rc-br"></span>
-          <span class="reticle-dot rd-1"></span>
-          <span class="reticle-dot rd-2"></span>
-          <span class="reticle-dot rd-3"></span>
-          <span class="reticle-dot rd-4"></span>
-          <span class="reticle-dot rd-5"></span>
-        </div>
-        <div class="ds-marker marker-orange reticle-tag">
-          <span class="marker-stem"></span>
-          <span id="reticle-readout">Observing… 86 features</span>
-        </div>
-      </div>
-
-      <!-- Telemetry Side Callouts -->
-      <div class="hero-marker hero-marker-left" aria-hidden="true">
-        <div class="ds-marker marker-paper"><span class="marker-stem"></span>BMSCE · 9.5 CGPA</div>
-      </div>
-      <div class="hero-marker hero-marker-right" aria-hidden="true">
-        <div class="ds-marker marker-orange"><span class="marker-stem"></span>SIRP @ SIEMENS</div>
-      </div>
-
-      <div class="hero-content">
-        <p class="eyebrow eyebrow-light">
-          <span class="eyebrow-dot dot-orange" aria-hidden="true"></span>
-          Open to SWE &amp; AI/ML Internships · Bengaluru, IN
-        </p>
-        <h1 class="hero-title">
-          Building systems that <em>reason,</em><br />
-          measure, and hold up in production.
-        </h1>
-        <p class="hero-lead">
-          Computer Science undergrad at B.M.S. College of Engineering, ex-intern at Siemens, and President at CodeIO — shipping agentic AI, clinical speech DSP, edge-AI, and pure-JVM software.
-        </p>
-        <div class="hero-actions">
-          <a href="#work" class="btn-gradient" data-cursor="WORK">
-            <span>Explore selected work</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-          <a href="https://github.com/suryakrishna17" target="_blank" rel="noopener noreferrer" class="btn-outline-light" data-cursor="GH ↗">
-            <span>GitHub @suryakrishna17</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Minoic Giant Cropped Bottom Watermark -->
-      <div class="hero-watermark" aria-hidden="true">SURYA</div>
-
-      <!-- Minimalist Animated Scroll Cue -->
-      <a href="#about" class="hero-scroll-cue" aria-label="Scroll to overview" data-cursor="SCROLL">
-        <span class="mouse-pill" aria-hidden="true"><span class="mouse-wheel"></span></span>
-        <span class="scroll-cue-label">SCROLL</span>
-      </a>
-    </section>
-
-    <!-- 2. EDITORIAL SNAPSHOT & STATS (Cooth "Where We Come In" gallery white band) -->
-    <section class="section-about cad-light" id="about">
-      <div class="container about-grid">
-        <div class="about-left">
-          <p class="eyebrow eyebrow-ink">
-            <span class="eyebrow-dot dot-coral" aria-hidden="true"></span>
-            Where I build
-          </p>
-          <h2 class="editorial-h2">
-            From microcontroller headers to <em>hardened</em> cloud APIs.
-          </h2>
-          <p class="body-muted about-copy">
-            Most student demos stop at a notebook. I engineer end-to-end systems with deterministic guardrails, automated test suites, strict CSP/HSTS headers, and live cloud or edge deployments people can actually open and test.
-          </p>
-          <div class="about-links">
-            <a href="#experience" class="ui-btn ui-btn-dark" data-cursor="READ">
-              <span>Experience &amp; leadership</span>
-              <span class="btn-arrow" aria-hidden="true">→</span>
-            </a>
-            <button type="button" class="link-quiet" id="copy-email-top" data-cursor="COPY">suryakrishnalko@gmail.com</button>
-          </div>
-          <!-- Live GitHub Stats Pill (api.github.com with static fallback) -->
-          <div class="gh-live-pill" id="gh-live-pill" aria-live="polite">
-            <span class="gh-dot" aria-hidden="true"></span>
-            <span id="gh-stats-text">8 public repos · active Dec 2026</span>
-            <span class="gh-src">GITHUB</span>
-          </div>
-        </div>
-
-        <div class="about-stats">
-          <div class="stat-row" data-cursor="CGPA">
-            <span class="stat-num">9.5</span>
-            <div class="stat-meta">
-              <strong>B.E. CSE CGPA</strong>
-              <span>B.M.S. College of Engineering, Bengaluru</span>
-            </div>
-          </div>
-          <div class="stat-row" data-cursor="DSP">
-            <span class="stat-num">224×</span>
-            <div class="stat-meta">
-              <strong>Faster pitch tracking</strong>
-              <span>23 ms Praat C++ vs 5.16 s librosa in SpeakSense</span>
-            </div>
-          </div>
-          <div class="stat-row" data-cursor="AUDIO">
-            <span class="stat-num">86</span>
-            <div class="stat-meta">
-              <strong>Acoustic biomarkers</strong>
-              <span>Language-agnostic clinical vocal telemetry</span>
-            </div>
-          </div>
-          <div class="stat-row" data-cursor="JVM">
-            <span class="stat-num">0</span>
-            <div class="stat-meta">
-              <strong>Web asset files</strong>
-              <span>HTML, CSS &amp; JS in 100% pure-Java JavaHire</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. 4-COLUMN PROCESS / ARCHITECTURE DIAGRAM (Minoic #191919 dotted-rule schematic) -->
-    <section class="section-process cad-dark" id="process">
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
       <div class="container">
-        <div class="process-head">
-          <p class="eyebrow eyebrow-orange">
-            <span class="eyebrow-dot dot-orange" aria-hidden="true"></span>
-            Engineering pipeline
+        <div class="hero-card">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to SWE &amp; AI/ML Internships · Bengaluru</span>
+          </div>
+
+          <h1 class="hero-title">
+            Building reliable <em>AI,</em> edge, and backend systems.
+          </h1>
+
+          <p class="hero-desc">
+            B.E. Computer Science undergrad at B.M.S. College of Engineering (9.5 CGPA), ex-intern at Siemens (SIRP), and President at CodeIO. Focused on shipping tested, hardened software with real-world utility.
           </p>
-          <h2 class="section-h2-light">
-            Four stages from raw signal to <em>deployed</em> system.
-          </h2>
-        </div>
 
-        <div class="process-grid">
-          <article class="process-col" data-cursor="01">
-            <div class="process-num">01</div>
-            <div class="process-schematic" aria-hidden="true">
-              <div class="ds-marker marker-orange proc-tag"><span class="marker-stem"></span>16kHz / BMS</div>
-              <svg viewBox="0 0 220 110" fill="none" class="proc-svg">
-                <path d="M10 80 H210" stroke="rgba(255,255,255,0.2)"/>
-                <path class="proc-wave" d="M10 62 Q28 24 46 62 T82 62 T118 62 T154 62 T190 62 T210 62" stroke="#f87c1d" stroke-width="1.5"/>
-                <circle cx="82" cy="62" r="4" fill="#fff"/>
-                <rect x="136" y="46" width="36" height="32" stroke="rgba(255,255,255,0.45)" stroke-dasharray="3 3"/>
-              </svg>
-            </div>
-            <h3>Sense</h3>
-            <p>Audio waveforms, scanned regulatory PDFs, ESP32 battery telemetry, and real-time ephemeris coordinates captured with quality gates.</p>
-            <div class="process-metric"><strong>23 ms</strong><small>Praat F0 pass</small></div>
-          </article>
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">View projects</a>
+            <a href="https://github.com/suryakrishna17" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub ↗</a>
+            <button type="button" class="btn btn-ghost" id="copy-email-hero">Copy email</button>
+          </div>
 
-          <article class="process-col" data-cursor="02">
-            <div class="process-num">02</div>
-            <div class="process-schematic" aria-hidden="true">
-              <div class="ds-marker marker-paper proc-tag"><span class="marker-stem"></span>4 agents</div>
-              <svg viewBox="0 0 220 110" fill="none" class="proc-svg">
-                <rect x="16" y="34" width="54" height="32" stroke="rgba(255,255,255,0.5)"/>
-                <rect x="84" y="18" width="54" height="32" stroke="#f87c1d"/>
-                <rect x="84" y="60" width="54" height="32" stroke="rgba(255,255,255,0.5)"/>
-                <rect x="152" y="34" width="52" height="32" stroke="#9dbbe0"/>
-                <path d="M70 50 H84 M70 50 L84 34 M70 50 L84 76 M138 34 L152 50 M138 76 L152 50" stroke="rgba(255,255,255,0.35)"/>
-              </svg>
+          <div class="stats-strip">
+            <div class="stat">
+              <span class="stat-val">9.5</span>
+              <span class="stat-lbl">CGPA · BMSCE CSE</span>
             </div>
-            <h3>Reason</h3>
-            <p>Multi-agent Python orchestration, XGBoost/Random Forest diagnosis, Isolation Forest edge inference, and Groq Whisper ASR pipelines.</p>
-            <div class="process-metric"><strong>99+</strong><small>languages</small></div>
-          </article>
-
-          <article class="process-col" data-cursor="03">
-            <div class="process-num">03</div>
-            <div class="process-schematic" aria-hidden="true">
-              <div class="ds-marker marker-orange proc-tag"><span class="marker-stem"></span>SHA-256</div>
-              <svg viewBox="0 0 220 110" fill="none" class="proc-svg">
-                <path d="M24 55 H196" stroke="rgba(255,255,255,0.18)" stroke-dasharray="3 4"/>
-                <rect x="20" y="38" width="44" height="34" stroke="rgba(255,255,255,0.65)"/>
-                <rect x="88" y="38" width="44" height="34" stroke="#f87c1d"/>
-                <rect x="156" y="38" width="44" height="34" stroke="rgba(255,255,255,0.65)"/>
-                <circle cx="42" cy="55" r="3" fill="#fff"/>
-                <circle cx="110" cy="55" r="4" fill="#f87c1d"/>
-                <circle cx="178" cy="55" r="3" fill="#fff"/>
-              </svg>
+            <div class="stat">
+              <span class="stat-val" id="gh-repo-count">8</span>
+              <span class="stat-lbl" id="gh-repo-lbl">Public repos · GitHub</span>
             </div>
-            <h3>Verify</h3>
-            <p>Deterministic statutory rules, Merkle-verified audit logs, strict CSP/HSTS headers, BCrypt(12), magic-byte upload checks, and CI suites.</p>
-            <div class="process-metric"><strong>153</strong><small>VeriScope tests</small></div>
-          </article>
-
-          <article class="process-col" data-cursor="04">
-            <div class="process-num">04</div>
-            <div class="process-schematic" aria-hidden="true">
-              <div class="ds-marker marker-blue proc-tag"><span class="marker-stem"></span>LIVE · PROD</div>
-              <svg viewBox="0 0 220 110" fill="none" class="proc-svg">
-                <circle cx="110" cy="55" r="36" stroke="rgba(255,255,255,0.2)"/>
-                <circle cx="110" cy="55" r="22" stroke="#f87c1d" stroke-dasharray="4 4"/>
-                <circle cx="110" cy="55" r="6" fill="#f87c1d"/>
-                <path d="M110 12 V26 M110 84 V98 M66 55 H80 M140 55 H154" stroke="rgba(255,255,255,0.45)"/>
-              </svg>
+            <div class="stat">
+              <span class="stat-val">4</span>
+              <span class="stat-lbl">Live cloud deployments</span>
             </div>
-            <h3>Ship</h3>
-            <p>Deployed on Vercel, Render, Cloudflare Workers, Docker, and ESP32 C++ microcontrollers with lean memory budgets and clean docs.</p>
-            <div class="process-metric"><strong>4</strong><small>live cloud apps</small></div>
-          </article>
+            <div class="stat">
+              <span class="stat-val">SIRP</span>
+              <span class="stat-lbl">Ex-Intern @ Siemens</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. INTERACTIVE SELECTED WORK SHOWCASE (Cooth Feature List × Minoic Preview Card) -->
-    <section class="section-work cad-light" id="work">
+    <!-- Selected Work -->
+    <section class="section" id="work">
       <div class="container">
-        <div class="work-intro">
+        <div class="section-head">
           <div>
-            <p class="eyebrow eyebrow-ink">
-              <span class="eyebrow-dot dot-coral" aria-hidden="true"></span>
-              Selected work // 2025–2026
-            </p>
-            <h2 class="editorial-h2">
-              Projects that set the <em>technical</em> bar.
-            </h2>
+            <span class="section-kicker">Selected Work</span>
+            <h2 class="section-title">Featured projects</h2>
           </div>
-          <div class="filter-pills" role="tablist" aria-label="Filter projects">
-            <button type="button" class="fpill is-active" data-filter="all" role="tab" aria-selected="true" data-cursor="ALL">All (06)</button>
-            <button type="button" class="fpill" data-filter="ai" role="tab" aria-selected="false" data-cursor="AI">AI / ML</button>
-            <button type="button" class="fpill" data-filter="edge" role="tab" aria-selected="false" data-cursor="EDGE">Edge / JVM</button>
-            <button type="button" class="fpill" data-filter="fullstack" role="tab" aria-selected="false" data-cursor="WEB">Full-Stack</button>
+          <div class="filter-group" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false">AI / ML</button>
+            <button type="button" class="filter-pill" data-filter="edge" role="tab" aria-selected="false">Edge / JVM</button>
+            <button type="button" class="filter-pill" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
           </div>
         </div>
 
-        <!-- Cooth Rounded Gradient Container -->
-        <div class="showcase-shell">
-          <div class="showcase-list" id="showcase-list" role="listbox" aria-label="Project list">
-            <button type="button" class="sc-item is-active" data-id="veriscope" data-cat="ai fullstack" data-cursor="OPEN" role="option" aria-selected="true">
-              <span class="sc-idx">01</span>
-              <span class="sc-title">VeriScope</span>
-            </button>
-            <button type="button" class="sc-item" data-id="speaksense" data-cat="ai" data-cursor="OPEN" role="option" aria-selected="false">
-              <span class="sc-idx">02</span>
-              <span class="sc-title">SpeakSense v3.2</span>
-            </button>
-            <button type="button" class="sc-item" data-id="javahire" data-cat="edge fullstack" data-cursor="OPEN" role="option" aria-selected="false">
-              <span class="sc-idx">03</span>
-              <span class="sc-title">JavaHire</span>
-            </button>
-            <button type="button" class="sc-item" data-id="astrum" data-cat="edge fullstack ai" data-cursor="OPEN" role="option" aria-selected="false">
-              <span class="sc-idx">04</span>
-              <span class="sc-title">AstrumOracle</span>
-            </button>
-            <button type="button" class="sc-item" data-id="evguard" data-cat="edge ai" data-cursor="OPEN" role="option" aria-selected="false">
-              <span class="sc-idx">05</span>
-              <span class="sc-title">EV FaultGuard</span>
-            </button>
-            <button type="button" class="sc-item" data-id="resqnet" data-cat="fullstack ai" data-cursor="OPEN" role="option" aria-selected="false">
-              <span class="sc-idx">06</span>
-              <span class="sc-title">ResQNet</span>
-            </button>
-          </div>
-
-          <!-- Dynamic Preview Card (Minoic dark CAD telemetry card with Cooth rounded frame) -->
-          <div class="showcase-preview cad-dark" id="showcase-preview" data-cursor="INSPECT">
-            <div class="sp-top">
-              <span class="ds-marker marker-orange" id="sp-eyebrow">SIH26261 · REGULATORY AI</span>
-              <span class="sp-metric" id="sp-metric">24 <small>rules</small></span>
+        <div class="projects-grid" id="projects-grid">
+          <!-- 01 VeriScope -->
+          <article class="project-card is-featured" data-cat="ai fullstack">
+            <div class="project-top">
+              <span class="project-meta">01 · SIH26261 · Regulatory AI</span>
+              <span class="project-badge">24 rules · 153 tests</span>
             </div>
-
-            <div class="sp-watermark" id="sp-watermark" aria-hidden="true">01</div>
-
-            <div class="sp-main">
-              <h3 class="sp-title" id="sp-title">Evidence-grounded AI copilot for AICTE institutional validation.</h3>
-              <p class="sp-desc" id="sp-desc">Eliminates manual cross-checking across Land Deeds, Fire Safety NOCs, Building Certificates, and Affiliation Orders using multi-tier spatial OCR (pdfplumber → Tesseract → Groq Vision fallback), 24 deterministic APH 2024–27 rules with exact bounding-box provenance, prompt-injection defense, and a SHA-256 hash-chained Merkle audit trail.</p>
-              <div class="sp-tags" id="sp-tags">
-                <span class="tag-pill">Python 3.12</span>
-                <span class="tag-pill">React 19</span>
-                <span class="tag-pill">TypeScript</span>
-                <span class="tag-pill">Docker</span>
-                <span class="tag-pill">153 Tests</span>
+            <div class="project-featured-body">
+              <div class="project-copy">
+                <h3>VeriScope</h3>
+                <p>Evidence-grounded AI copilot for AICTE institutional validation. Pairs multi-tier spatial OCR (pdfplumber → Tesseract → Groq Vision fallback) with 24 deterministic APH 2024–27 rules, bounding-box provenance, prompt-injection defense, and a SHA-256 hash-chained Merkle audit trail.</p>
+                <div class="tag-row">
+                  <span class="tag">Python 3.12</span>
+                  <span class="tag">Flask</span>
+                  <span class="tag">React 19</span>
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">Docker</span>
+                </div>
+              </div>
+              <div class="project-side">
+                <div class="mini-spec">
+                  <span>Outcome</span>
+                  <strong>Hard-gated human approval &amp; audit PDFs</strong>
+                </div>
+                <div class="project-links">
+                  <a href="https://veriscope-pi.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live demo ↗</a>
+                  <a href="https://github.com/suryakrishna17/Veriscope" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Source ↗</a>
+                </div>
               </div>
             </div>
+          </article>
 
-            <div class="sp-meta-strip" id="sp-stats">
-              <div><span class="mono-k">ROLE</span><span id="sp-meta-1">Lead Systems &amp; AI Engineer</span></div>
-              <div><span class="mono-k">HIGHLIGHT</span><span id="sp-meta-2">Hard-gated human approval</span></div>
+          <!-- 02 SpeakSense -->
+          <article class="project-card" data-cat="ai">
+            <div class="project-top">
+              <span class="project-meta">02 · Clinical DSP · v3.2</span>
+              <span class="project-badge">86 features</span>
             </div>
+            <h3>SpeakSense v3.2</h3>
+            <p>Universal speech diagnostic engine extracting 86 acoustic biomarkers in 23 ms via Praat C++ (224× faster than librosa). v3.2 adds SHA-256 caching, Redis async workers, Prometheus metrics, Groq Whisper 99+ language ASR, and 5 speaker-disjoint ML ensembles.</p>
+            <div class="tag-row">
+              <span class="tag">FastAPI</span>
+              <span class="tag">Praat C++</span>
+              <span class="tag">Groq Whisper</span>
+              <span class="tag">Redis</span>
+              <span class="tag">React 19</span>
+            </div>
+            <div class="project-links">
+              <a href="https://speak-sense-eight.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Live ↗</a>
+              <a href="https://github.com/suryakrishna17/SpeakSense" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Source ↗</a>
+            </div>
+          </article>
 
-            <div class="sp-actions">
-              <a href="https://veriscope-pi.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-gradient" id="sp-live" data-cursor="LIVE ↗">
-                <span>Live demo</span><span aria-hidden="true">↗</span>
-              </a>
-              <a href="https://github.com/suryakrishna17/Veriscope" target="_blank" rel="noopener noreferrer" class="btn-outline-light" id="sp-repo" data-cursor="CODE ↗">
-                <span>Source repo</span><span aria-hidden="true">↗</span>
-              </a>
+          <!-- 03 JavaHire -->
+          <article class="project-card" data-cat="edge fullstack">
+            <div class="project-top">
+              <span class="project-meta">03 · Pure JVM</span>
+              <span class="project-badge">0 web files</span>
             </div>
-          </div>
+            <h3>JavaHire</h3>
+            <p>100% pure-Java job portal (65 Java files, zero HTML/CSS/JS assets) on Java 25 LTS &amp; Spring Boot 4. Custom XSS-safe HTML5 AST DSL, Virtual Threads, multi-API job aggregation, BCrypt(12), magic-byte upload checks, Flyway + Neon PostgreSQL 18, and OpenAPI 3.1.</p>
+            <div class="tag-row">
+              <span class="tag">Java 25</span>
+              <span class="tag">Spring Boot 4</span>
+              <span class="tag">PostgreSQL 18</span>
+              <span class="tag">OpenAPI 3.1</span>
+            </div>
+            <div class="project-links">
+              <a href="https://javahire-job-portal.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Live ↗</a>
+              <a href="https://github.com/suryakrishna17/JavaHire" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Source ↗</a>
+            </div>
+          </article>
+
+          <!-- 04 AstrumOracle -->
+          <article class="project-card" data-cat="edge fullstack ai">
+            <div class="project-top">
+              <span class="project-meta">04 · Edge Workers AI</span>
+              <span class="project-badge">337 bindus</span>
+            </div>
+            <h3>AstrumOracle</h3>
+            <p>Dual-tradition Western &amp; Vedic astrology + 78-card tarot observatory using JPL/VSOP87 ephemeris math (D1/D9/D10/SR Kundli, Vimshottari Dasha, Ashtakavarga, Kundli Milan), Cloudflare Workers AI streaming, historical-DST geocoding, and SSRF/CSP hardening.</p>
+            <div class="tag-row">
+              <span class="tag">React 19</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Cloudflare Workers</span>
+              <span class="tag">Workers AI</span>
+            </div>
+            <div class="project-links">
+              <a href="https://astrumoracle.sk17.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Live ↗</a>
+              <a href="https://github.com/suryakrishna17/AstrumOracle" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Source ↗</a>
+            </div>
+          </article>
+
+          <!-- 05 EV FaultGuard -->
+          <article class="project-card" data-cat="edge ai">
+            <div class="project-top">
+              <span class="project-meta">05 · Edge Telemetry · SDG 7</span>
+              <span class="project-badge">ESP32 C++</span>
+            </div>
+            <h3>EV FaultGuard</h3>
+            <p>BMSCE 5th-sem mini project (guided by Dr. Umadevi V, with Saachi R Katti, Rohan Raghu Prasad &amp; Rudra Singh). Pairs a zero-dependency bit-verified C++ Isolation Forest on ESP32 with Random Forest &amp; XGBoost 6-class diagnostics, live Wi-Fi/Serial BMS telemetry, and a 24-page LaTeX/PDF report.</p>
+            <div class="tag-row">
+              <span class="tag">ESP32 C++</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">XGBoost</span>
+              <span class="tag">Isolation Forest</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/suryakrishna17/Mini_Project" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Source ↗</a>
+            </div>
+          </article>
+
+          <!-- 06 ResQNet -->
+          <article class="project-card" data-cat="fullstack ai">
+            <div class="project-top">
+              <span class="project-meta">06 · Disaster Response</span>
+              <span class="project-badge">Android APK</span>
+            </div>
+            <h3>ResQNet</h3>
+            <p>Offline-first emergency coordination app convertible to Android via Capacitor v7. Includes 8 SOS categories, voice commands, Leaflet/OpenStreetMap hazard layers, EN/HI/TA switching, Low Power Mode, offline queue auto-sync, and simulated damage-severity assessment.</p>
+            <div class="tag-row">
+              <span class="tag">React 18</span>
+              <span class="tag">Leaflet</span>
+              <span class="tag">Capacitor v7</span>
+              <span class="tag">Firebase</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/suryakrishna17/ResQNet" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Source ↗</a>
+            </div>
+          </article>
         </div>
 
-        <!-- Secondary Archive Notes -->
-        <div class="archive-row">
-          <div class="archive-card" data-cursor="ARCHIVE">
-            <span class="mono-k">ARCHIVE 07 // INCLUSIVE AI</span>
-            <h4>Indriya</h4>
-            <p>AI classroom platform for Deaf &amp; Blind students featuring real-time ISL gloss generation, Braille output, speech synthesis, WebSocket broadcast &amp; 250+ animation assets.</p>
+        <!-- Compact archive list -->
+        <div class="archive-list">
+          <div class="archive-row">
+            <strong>Indriya</strong>
+            <span>Inclusive AI classroom for Deaf &amp; Blind students — real-time ISL gloss, Braille, TTS, WebSockets &amp; 250+ animation assets.</span>
           </div>
-          <div class="archive-card" data-cursor="ARCHIVE">
-            <span class="mono-k">ARCHIVE 08 // GENAI MARKETPLACE</span>
-            <h4>Heritage Hands</h4>
-            <p>E-commerce platform empowering local artisans with multilingual cataloging across 6+ Indian languages powered by Google Gemini &amp; Cloud Vision API.</p>
+          <div class="archive-row">
+            <strong>Heritage Hands</strong>
+            <span>GenAI artisan marketplace with multilingual cataloging in 6+ Indian languages via Google Gemini &amp; Cloud Vision.</span>
           </div>
-        </div>
-      </div>
-
-      <!-- Cooth Infinite Stack Marquee -->
-      <div class="stack-marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <span>Python 3.12</span><span>·</span>
-          <span>Java 25 LTS</span><span>·</span>
-          <span>Spring Boot 4</span><span>·</span>
-          <span>FastAPI</span><span>·</span>
-          <span>React 19</span><span>·</span>
-          <span>TypeScript</span><span>·</span>
-          <span>Cloudflare Workers</span><span>·</span>
-          <span>PostgreSQL 18</span><span>·</span>
-          <span>ESP32 C++</span><span>·</span>
-          <span>Praat C++</span><span>·</span>
-          <span>Groq Whisper</span><span>·</span>
-          <span>Docker</span><span>·</span>
-          <span>Mendix</span><span>·</span>
-          <!-- loop clone -->
-          <span>Python 3.12</span><span>·</span>
-          <span>Java 25 LTS</span><span>·</span>
-          <span>Spring Boot 4</span><span>·</span>
-          <span>FastAPI</span><span>·</span>
-          <span>React 19</span><span>·</span>
-          <span>TypeScript</span><span>·</span>
-          <span>Cloudflare Workers</span><span>·</span>
-          <span>PostgreSQL 18</span><span>·</span>
-          <span>ESP32 C++</span><span>·</span>
-          <span>Praat C++</span><span>·</span>
-          <span>Groq Whisper</span><span>·</span>
-          <span>Docker</span><span>·</span>
-          <span>Mendix</span><span>·</span>
         </div>
       </div>
     </section>
 
-    <!-- 5. ENGINEERING RADAR & TOOLS/SETUP (Pure inline SVG hexagonal radar on CAD dark) -->
-    <section class="section-radar cad-dark" id="stack">
+    <!-- Stack & Radar -->
+    <section class="section" id="stack">
       <div class="container">
-        <div class="radar-head">
-          <p class="eyebrow eyebrow-orange">
-            <span class="eyebrow-dot dot-orange" aria-hidden="true"></span>
-            Capabilities &amp; setup
-          </p>
-          <h2 class="section-h2-light">
-            What I <em>reach</em> for when building.
-          </h2>
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Capabilities</span>
+            <h2 class="section-title">Stack &amp; focus areas</h2>
+          </div>
         </div>
 
-        <div class="radar-grid">
-          <div class="radar-card" data-cursor="RADAR">
-            <div class="radar-card-top">
-              <span class="mono-k">6-AXIS DOMAIN PROFILE</span>
-              <span class="ds-marker marker-orange radar-chip" id="radar-readout">ALL DOMAINS</span>
+        <div class="two-col">
+          <div class="panel radar-panel">
+            <div class="panel-head">
+              <span class="panel-label">Domain profile</span>
+              <span class="radar-readout" id="radar-readout">Hover a point</span>
             </div>
-            <svg viewBox="0 0 380 320" class="radar-svg" role="img" aria-label="6-axis engineering radar showing strengths across Agentic AI, Speech DSP, Pure-JVM, Edge C++, Full-Stack, and AppSec">
-              <!-- Concentric Hex Grid -->
-              <g class="radar-grid-rings" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1">
-                <polygon points="190,46 289,103 289,217 190,274 91,217 91,103"/>
-                <polygon points="190,84 256,122 256,198 190,236 124,198 124,122"/>
-                <polygon points="190,122 223,141 223,179 190,198 157,179 157,141"/>
-                <line x1="190" y1="160" x2="190" y2="46"/>
-                <line x1="190" y1="160" x2="289" y2="103"/>
-                <line x1="190" y1="160" x2="289" y2="217"/>
-                <line x1="190" y1="160" x2="190" y2="274"/>
-                <line x1="190" y1="160" x2="91" y2="217"/>
-                <line x1="190" y1="160" x2="91" y2="103"/>
+            <svg viewBox="0 0 360 280" class="radar-svg" role="img" aria-label="6-axis radar chart covering Agentic AI, Speech DSP, Pure-JVM, Edge C++, Full-Stack, and AppSec">
+              <g fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1">
+                <polygon points="180,38 268,89 268,191 180,242 92,191 92,89"/>
+                <polygon points="180,72 239,106 239,174 180,208 121,174 121,106"/>
+                <polygon points="180,106 209,123 209,157 180,174 151,157 151,123"/>
+                <line x1="180" y1="140" x2="180" y2="38"/>
+                <line x1="180" y1="140" x2="268" y2="89"/>
+                <line x1="180" y1="140" x2="268" y2="191"/>
+                <line x1="180" y1="140" x2="180" y2="242"/>
+                <line x1="180" y1="140" x2="92" y2="191"/>
+                <line x1="180" y1="140" x2="92" y2="89"/>
               </g>
-              <!-- Data Polygon (94, 88, 90, 82, 92, 86) -->
-              <polygon class="radar-area" id="radar-area" points="190,53 277,110 279,211 190,254 99,213 105,111" fill="rgba(248,124,29,0.22)" stroke="#f87c1d" stroke-width="2"/>
-              <!-- Data Vertices -->
+              <polygon points="180,44 257,95 259,186 180,224 99,187 104,96" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.85)" stroke-width="1.5"/>
               <g class="radar-pts">
-                <circle class="radar-pt" data-label="AGENTIC AI · 94" cx="190" cy="53" r="4.5" fill="#f87c1d"/>
-                <circle class="radar-pt" data-label="SPEECH DSP · 88" cx="277" cy="110" r="4.5" fill="#f87c1d"/>
-                <circle class="radar-pt" data-label="PURE-JVM · 90" cx="279" cy="211" r="4.5" fill="#f87c1d"/>
-                <circle class="radar-pt" data-label="EDGE / C++ · 82" cx="190" cy="254" r="4.5" fill="#f87c1d"/>
-                <circle class="radar-pt" data-label="FULL-STACK · 92" cx="99" cy="213" r="4.5" fill="#f87c1d"/>
-                <circle class="radar-pt" data-label="APPSEC · 86" cx="105" cy="111" r="4.5" fill="#f87c1d"/>
+                <circle class="radar-pt" data-label="Agentic AI · 94" cx="180" cy="44" r="4"/>
+                <circle class="radar-pt" data-label="Speech DSP · 88" cx="257" cy="95" r="4"/>
+                <circle class="radar-pt" data-label="Pure-JVM · 90" cx="259" cy="186" r="4"/>
+                <circle class="radar-pt" data-label="Edge / C++ · 82" cx="180" cy="224" r="4"/>
+                <circle class="radar-pt" data-label="Full-Stack · 92" cx="99" cy="187" r="4"/>
+                <circle class="radar-pt" data-label="AppSec · 86" cx="104" cy="96" r="4"/>
               </g>
-              <!-- Labels -->
-              <g class="radar-labels" font-family="JetBrains Mono, monospace" font-size="10.5" fill="rgba(255,255,255,0.82)">
-                <text x="190" y="28" text-anchor="middle">AGENTIC AI</text>
-                <text x="300" y="101" text-anchor="start">SPEECH DSP</text>
-                <text x="300" y="224" text-anchor="start">PURE-JVM</text>
-                <text x="190" y="298" text-anchor="middle">EDGE / C++</text>
-                <text x="80" y="224" text-anchor="end">FULL-STACK</text>
-                <text x="80" y="101" text-anchor="end">APPSEC</text>
+              <g font-family="JetBrains Mono, monospace" font-size="10" fill="#a1a1aa">
+                <text x="180" y="24" text-anchor="middle">Agentic AI</text>
+                <text x="278" y="88" text-anchor="start">Speech DSP</text>
+                <text x="278" y="196" text-anchor="start">Pure-JVM</text>
+                <text x="180" y="262" text-anchor="middle">Edge / C++</text>
+                <text x="82" y="196" text-anchor="end">Full-Stack</text>
+                <text x="82" y="88" text-anchor="end">AppSec</text>
               </g>
             </svg>
           </div>
 
-          <div class="setup-card">
-            <span class="mono-k setup-k">TOOLS &amp; SETUP // DAILY DRIVER</span>
-            <div class="setup-list">
-              <div class="setup-row">
-                <span class="setup-key">LANGUAGES</span>
-                <span class="setup-val">Python · Java 25 · TypeScript · C++ · C · SQL</span>
-              </div>
-              <div class="setup-row">
-                <span class="setup-key">SYSTEMS</span>
-                <span class="setup-val">Spring Boot 4 · FastAPI · React 19 · Cloudflare Workers</span>
-              </div>
-              <div class="setup-row">
-                <span class="setup-key">AI &amp; EDGE</span>
-                <span class="setup-val">Groq Whisper · Praat C++ · XGBoost · Isolation Forest · ESP32</span>
-              </div>
-              <div class="setup-row">
-                <span class="setup-key">DATA &amp; INFRA</span>
-                <span class="setup-val">PostgreSQL 18 · Redis · Flyway · Docker · Render · Vercel</span>
-              </div>
-              <div class="setup-row">
-                <span class="setup-key">WORKFLOW</span>
-                <span class="setup-val">VS Code · Antigravity · Git · GitHub Actions · Postman</span>
-              </div>
-              <div class="setup-row">
-                <span class="setup-key">SECURITY</span>
-                <span class="setup-val">CSP / HSTS · BCrypt · Merkle Audit · SSRF Guards</span>
-              </div>
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-label">Tools &amp; setup</span>
             </div>
-            <div class="setup-footer">
-              <span class="mono-k">HINT</span>
-              <span class="setup-hint">Try typing <code>whoami</code> or <code>codeio</code> anywhere.</span>
-            </div>
+            <dl class="kv-list">
+              <div><dt>Languages</dt><dd>Python, Java 25, TypeScript, JavaScript, C++, C, SQL</dd></div>
+              <div><dt>Backend</dt><dd>Spring Boot 4, FastAPI, Flask, Cloudflare Workers, Express</dd></div>
+              <div><dt>Frontend</dt><dd>React 19, Vite, Tailwind CSS, Capacitor, Thymeleaf</dd></div>
+              <div><dt>AI &amp; Edge</dt><dd>Groq Whisper, Praat C++, XGBoost, Isolation Forest, ESP32</dd></div>
+              <div><dt>Data &amp; Ops</dt><dd>PostgreSQL 18, Redis, Flyway, Docker, Render, Vercel</dd></div>
+              <div><dt>Security</dt><dd>CSP / HSTS, BCrypt, SSRF guards, Merkle audit chains</dd></div>
+              <div><dt>Workflow</dt><dd>VS Code, Antigravity, Git, GitHub Actions, Postman</dd></div>
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. COOTH DIFFERENCE ATMOSPHERIC BAND (Vertical Timeline + Credentials) -->
-    <section class="section-difference" id="experience">
-      <div class="container diff-inner">
-        <p class="eyebrow eyebrow-cream">
-          <span class="eyebrow-dot dot-amber" aria-hidden="true"></span>
-          Experience &amp; leadership
-        </p>
-        <h2 class="diff-heading">
-          Industry rigor meets <em>student-led</em> velocity.
-        </h2>
-
-        <div class="spectrum-bar" aria-hidden="true">
-          <span>SIRP @ Siemens</span>
-          <span class="spec-ring"></span>
-          <span class="spec-line"></span>
-          <span class="spec-mark">SK</span>
-          <span class="spec-line"></span>
-          <span class="spec-ring"></span>
-          <span>President @ CodeIO</span>
-        </div>
-
-        <!-- Minimalist Vertical Experience Timeline (xplict inspired) -->
-        <ol class="exp-timeline">
-          <li class="tl-item">
-            <div class="tl-date">SEP – NOV 2026</div>
-            <div class="tl-node" aria-hidden="true"></div>
-            <div class="tl-body">
-              <span class="tl-org">SIEMENS · SIRP INTERNSHIP</span>
-              <h3>Agentic AI &amp; <em>GridWatch</em></h3>
-              <p>Built a multi-agent Python system for autonomous fault detection and load balancing in smart energy grids (monitoring, diagnostic, response planning &amp; safety supervisor agents), and delivered <strong>GridWatch</strong> in Mendix for automated technician dispatch.</p>
-            </div>
-          </li>
-          <li class="tl-item">
-            <div class="tl-date">2025 – PRESENT</div>
-            <div class="tl-node" aria-hidden="true"></div>
-            <div class="tl-body">
-              <span class="tl-org">CODEIO · B.M.S. COLLEGE OF ENGINEERING</span>
-              <h3>President — <em>50-Member Society</em></h3>
-              <p>Leading club strategy, hands-on engineering workshops, and campus technical initiatives across full-stack, AI, and competitive programming tracks.</p>
-            </div>
-          </li>
-          <li class="tl-item">
-            <div class="tl-date">2025 – 2026</div>
-            <div class="tl-node" aria-hidden="true"></div>
-            <div class="tl-body">
-              <span class="tl-org">MARQUEE EVENTS · BENGALURU</span>
-              <h3>Hackathon <em>Organizer</em></h3>
-              <p>Co-organized the <strong>Databricks Hackathon</strong> and <strong>Open BLR Hackathon</strong> — a 24-hour build sprint with 200+ participants and a ₹3 Lakh prize pool.</p>
-            </div>
-          </li>
-          <li class="tl-item">
-            <div class="tl-date">2025 – PRESENT</div>
-            <div class="tl-node" aria-hidden="true"></div>
-            <div class="tl-body">
-              <span class="tl-org">PLACEMENT CELL · BMSCE</span>
-              <h3>Placement <em>Coordinator</em></h3>
-              <p>Coordinating campus recruitment drives, scheduling, and communication between students, faculty, and engineering recruiters.</p>
-            </div>
-          </li>
-        </ol>
-
-        <!-- Clean Cooth-style Certifications Accordion -->
-        <div class="faq-list" id="faq-list">
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-certs" data-cursor="CERTS">
-              <span>Verified Certifications — <em>Siemens &amp; Google Cloud</em> <small>05 Credentials</small></span>
-              <span class="faq-chev" aria-hidden="true"></span>
-            </button>
-            <div class="faq-a" id="faq-certs">
-              <div class="faq-a-inner">
-                <div class="cert-chips">
-                  <span>01 · Machine Learning Professional — RapidMiner (Siemens)</span>
-                  <span>02 · Data Engineering Professional — RapidMiner (Siemens)</span>
-                  <span>03 · Mendix Rapid Developer — Mendix (Siemens)</span>
-                  <span>04 · Develop GenAI Apps with Gemini &amp; Streamlit — Google Cloud</span>
-                  <span>05 · Analyze Images with the Cloud Vision API — Google Cloud</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. MINOIC INDUSTRIAL BLUE CONTACT PANEL (#9dbbe0) -->
-    <section class="section-contact cad-light" id="contact">
+    <!-- Experience & Certifications -->
+    <section class="section" id="experience">
       <div class="container">
-        <div class="mc-contact-panel">
-          <div class="mc-contact-title">
-            <h2 class="mc-pill-heading">Contact</h2>
-            <p>Open to SWE, AI/ML, and Systems engineering internships. Reach out directly or inspect any live deployment.</p>
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Background</span>
+            <h2 class="section-title">Experience &amp; leadership</h2>
+          </div>
+        </div>
+
+        <div class="panel">
+          <ol class="timeline">
+            <li class="tl-row">
+              <span class="tl-date">Sep – Nov 2026</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="tl-content">
+                <div class="tl-head"><strong>Intern, SIRP</strong><span>Siemens</span></div>
+                <p>Built a multi-agent Python AI system for autonomous smart-grid fault detection and load balancing (monitoring, diagnostic, response planning &amp; safety supervisor agents). Delivered <strong>GridWatch</strong> in Mendix for automated technician dispatch.</p>
+              </div>
+            </li>
+            <li class="tl-row">
+              <span class="tl-date">2025 – Present</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="tl-content">
+                <div class="tl-head"><strong>President</strong><span>CodeIO · BMSCE</span></div>
+                <p>Leading a 50-member technical society driving engineering workshops, hackathons, and campus strategy.</p>
+              </div>
+            </li>
+            <li class="tl-row">
+              <span class="tl-date">2025 – 2026</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="tl-content">
+                <div class="tl-head"><strong>Hackathon Organizer</strong><span>Bengaluru</span></div>
+                <p>Organized the <strong>Databricks Hackathon</strong> and <strong>Open BLR Hackathon</strong> (24-hour sprint, 200+ participants, ₹3 Lakh prize pool).</p>
+              </div>
+            </li>
+            <li class="tl-row">
+              <span class="tl-date">2025 – Present</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="tl-content">
+                <div class="tl-head"><strong>Placement Coordinator</strong><span>BMSCE</span></div>
+                <p>Coordinating campus recruitment drives between students, faculty, and engineering recruiters.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="certs-grid">
+          <div class="cert-card"><strong>Machine Learning Professional</strong><span>RapidMiner · Siemens</span></div>
+          <div class="cert-card"><strong>Data Engineering Professional</strong><span>RapidMiner · Siemens</span></div>
+          <div class="cert-card"><strong>Mendix Rapid Developer</strong><span>Mendix · Siemens</span></div>
+          <div class="cert-card"><strong>GenAI Apps with Gemini &amp; Streamlit</strong><span>Google Cloud</span></div>
+          <div class="cert-card"><strong>Analyze Images with Cloud Vision API</strong><span>Google Cloud</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-last" id="contact">
+      <div class="container">
+        <div class="panel contact-grid">
+          <div class="contact-left">
+            <span class="section-kicker">Contact</span>
+            <h2 class="section-title">Let&apos;s build something solid.</h2>
+            <p class="contact-desc">Open to software engineering, backend, edge-AI, and applied ML internships in Bengaluru or remote.</p>
+            <div class="hero-actions">
+              <a href="mailto:suryakrishnalko@gmail.com" class="btn btn-primary">Email me</a>
+              <button type="button" class="btn btn-secondary" id="copy-email-btn">Copy address</button>
+            </div>
+            <div class="contact-meta">
+              <a href="mailto:suryakrishnalko@gmail.com">suryakrishnalko@gmail.com</a>
+              <a href="https://github.com/suryakrishna17" target="_blank" rel="noopener noreferrer">github.com/suryakrishna17 ↗</a>
+              <a href="https://www.linkedin.com/in/surya-krishna17" target="_blank" rel="noopener noreferrer">linkedin.com/in/surya-krishna17 ↗</a>
+            </div>
           </div>
 
-          <div class="mc-contact-grid">
-            <div class="mc-direct">
-              <div class="mc-dot-pattern" aria-hidden="true"></div>
-              <div class="mc-links-stack">
-                <a href="mailto:suryakrishnalko@gmail.com" class="mc-row" data-cursor="MAIL">
-                  <span class="mono-k">EMAIL</span>
-                  <strong>suryakrishnalko@gmail.com</strong>
-                </a>
-                <a href="https://github.com/suryakrishna17" target="_blank" rel="noopener noreferrer" class="mc-row" data-cursor="GH ↗">
-                  <span class="mono-k">GITHUB</span>
-                  <strong>github.com/suryakrishna17 ↗</strong>
-                </a>
-                <a href="https://www.linkedin.com/in/surya-krishna17" target="_blank" rel="noopener noreferrer" class="mc-row" data-cursor="IN ↗">
-                  <span class="mono-k">LINKEDIN</span>
-                  <strong>linkedin.com/in/surya-krishna17 ↗</strong>
-                </a>
-              </div>
-              <div class="mc-btn-row">
-                <a href="mailto:suryakrishnalko@gmail.com" class="ui-btn ui-btn-dark ui-btn-full" data-cursor="SEND ↗">
-                  <span>Send an email</span>
-                  <span class="btn-arrow" aria-hidden="true">↗</span>
-                </a>
-                <button type="button" class="ui-btn ui-btn-outline-dark ui-btn-full" id="copy-email-btn" data-cursor="COPY">
-                  <span>Copy email address</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="mc-live-apps">
-              <span class="mono-k mc-dark-k">LIVE PRODUCTION DEPLOYMENTS // 04</span>
-              <a href="https://veriscope-pi.vercel.app" target="_blank" rel="noopener noreferrer" class="mc-app" data-cursor="LIVE ↗">
-                <span>01</span><strong>VeriScope</strong><small>veriscope-pi.vercel.app ↗</small>
-              </a>
-              <a href="https://speak-sense-eight.vercel.app" target="_blank" rel="noopener noreferrer" class="mc-app" data-cursor="LIVE ↗">
-                <span>02</span><strong>SpeakSense v3.2</strong><small>speak-sense-eight.vercel.app ↗</small>
-              </a>
-              <a href="https://javahire-job-portal.onrender.com" target="_blank" rel="noopener noreferrer" class="mc-app" data-cursor="LIVE ↗">
-                <span>03</span><strong>JavaHire</strong><small>javahire-job-portal.onrender.com ↗</small>
-              </a>
-              <a href="https://astrumoracle.sk17.workers.dev" target="_blank" rel="noopener noreferrer" class="mc-app" data-cursor="LIVE ↗">
-                <span>04</span><strong>AstrumOracle</strong><small>astrumoracle.sk17.workers.dev ↗</small>
-              </a>
-            </div>
+          <div class="contact-apps">
+            <span class="panel-label">Live deployments</span>
+            <a href="https://veriscope-pi.vercel.app" target="_blank" rel="noopener noreferrer" class="app-row">
+              <strong>VeriScope</strong><span>veriscope-pi.vercel.app ↗</span>
+            </a>
+            <a href="https://speak-sense-eight.vercel.app" target="_blank" rel="noopener noreferrer" class="app-row">
+              <strong>SpeakSense v3.2</strong><span>speak-sense-eight.vercel.app ↗</span>
+            </a>
+            <a href="https://javahire-job-portal.onrender.com" target="_blank" rel="noopener noreferrer" class="app-row">
+              <strong>JavaHire</strong><span>javahire-job-portal.onrender.com ↗</span>
+            </a>
+            <a href="https://astrumoracle.sk17.workers.dev" target="_blank" rel="noopener noreferrer" class="app-row">
+              <strong>AstrumOracle</strong><span>astrumoracle.sk17.workers.dev ↗</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 7. FOOTER: Cooth Rounded Coral Shell + Minoic Oversized Watermark -->
   <footer class="site-footer">
-    <div class="footer-shell">
-      <div class="footer-top">
-        <div class="footer-cta-col">
-          <h2 class="footer-h2">Your next engineering hire can <em>ship</em> on day one.</h2>
-          <a href="mailto:suryakrishnalko@gmail.com" class="footer-pill-btn" data-cursor="BUILD">Let&apos;s build ↗</a>
-        </div>
-        <div class="footer-nav-col">
-          <a href="#hero">Overview</a>
-          <a href="#process">Process</a>
-          <a href="#work">Selected Work</a>
-          <a href="#stack">Capabilities</a>
-          <a href="#experience">Experience</a>
-          <button type="button" class="footer-text-btn" id="open-now-btn" data-cursor="NOW">Now ↗</button>
-        </div>
-      </div>
-      <div class="footer-wordmark" aria-hidden="true">Surya</div>
-      <div class="footer-bottom">
-        <span>© 2026 Surya Krishna · BMSCE, Bengaluru <button type="button" class="easter-trigger" id="easter-trigger" aria-label="Open developer colophon">// sk</button></span>
-        <div class="footer-socials">
-          <a href="https://github.com/suryakrishna17" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/surya-krishna17" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="mailto:suryakrishnalko@gmail.com">Email</a>
-        </div>
+    <div class="container footer-inner">
+      <span>© 2026 Surya Krishna · BMSCE, Bengaluru</span>
+      <div class="footer-links">
+        <button type="button" class="footer-btn" id="footer-now-btn">Now</button>
+        <a href="https://github.com/suryakrishna17" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/surya-krishna17" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button type="button" class="footer-btn footer-easter" id="easter-btn" aria-label="Open developer note">~</button>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Back-to-Top Button -->
-  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" data-cursor="TOP">
-    <span aria-hidden="true">↑</span>
-  </button>
+  <!-- Back to top -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
 
-  <!-- Dedicated /now Modal (nownownow pattern) -->
+  <!-- Now modal -->
   <div class="modal-backdrop" id="now-modal" hidden>
-    <div class="modal-card cad-dark" role="dialog" aria-modal="true" aria-labelledby="now-title">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="now-title">
       <div class="modal-head">
         <div>
-          <span class="ds-marker marker-orange">NOW // DEC 2026</span>
-          <h2 class="modal-title" id="now-title">What I&apos;m doing <em>now.</em></h2>
+          <span class="section-kicker">Now · Dec 2026</span>
+          <h3 id="now-title">What I&apos;m working on</h3>
         </div>
-        <button type="button" class="modal-close" data-close-modal="now-modal" aria-label="Close Now dialog">×</button>
+        <button type="button" class="modal-close" data-close="now-modal" aria-label="Close">×</button>
       </div>
-      <div class="now-grid">
-        <div class="now-block">
-          <span class="mono-k">CURRENT STATUS</span>
-          <p>Final stretch of 5th semester B.E. CSE at BMSCE (9.5 CGPA), actively interviewing for SWE &amp; AI/ML internships.</p>
-        </div>
-        <div class="now-block">
-          <span class="mono-k">ACTIVELY BUILDING</span>
-          <p>Scaling <strong>SpeakSense v3.2</strong> (Redis workers, acoustic screening), refining <strong>VeriScope</strong>, and shipping pure-JVM patterns inside <strong>JavaHire</strong>.</p>
-        </div>
-        <div class="now-block">
-          <span class="mono-k">LEARNING</span>
-          <p>Distributed systems reliability, evaluation harnesses for multi-agent AI, and lean edge inference on microcontrollers.</p>
-        </div>
-        <div class="now-block">
-          <span class="mono-k">OPEN TO</span>
-          <p>High-ownership backend, systems, edge-AI, and applied ML internships in Bengaluru or remote.</p>
-        </div>
-      </div>
-      <p class="modal-foot">Last updated · December 2026 · Bengaluru, India</p>
+      <dl class="kv-list">
+        <div><dt>Status</dt><dd>5th semester B.E. CSE at BMSCE (9.5 CGPA), interviewing for SWE &amp; AI/ML internships.</dd></div>
+        <div><dt>Building</dt><dd>Scaling SpeakSense v3.2, polishing VeriScope, and exploring pure-JVM architecture in JavaHire.</dd></div>
+        <div><dt>Learning</dt><dd>Distributed systems reliability, multi-agent evaluation harnesses, and edge inference.</dd></div>
+        <div><dt>Location</dt><dd>Bengaluru, Karnataka, India</dd></div>
+      </dl>
     </div>
   </div>
 
-  <!-- Hidden Easter Egg Terminal Overlay (whoami / codeio / footer // sk) -->
+  <!-- Easter egg modal (type whoami / codeio or click ~) -->
   <div class="modal-backdrop" id="easter-modal" hidden>
-    <div class="modal-card easter-card cad-dark" role="dialog" aria-modal="true" aria-labelledby="easter-title">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="easter-title">
       <div class="modal-head">
         <div>
-          <span class="ds-marker marker-blue">EASTER EGG // UNLOCKED</span>
-          <h2 class="modal-title" id="easter-title">$ whoami <em>--verbose</em></h2>
+          <span class="section-kicker">Terminal</span>
+          <h3 id="easter-title">whoami --verbose</h3>
         </div>
-        <button type="button" class="modal-close" data-close-modal="easter-modal" aria-label="Close terminal dialog">×</button>
+        <button type="button" class="modal-close" data-close="easter-modal" aria-label="Close">×</button>
       </div>
-      <pre class="easter-pre"><code>&gt; user       : Surya Krishna (suryakrishna17)
-&gt; origin     : Bengaluru, IN · BMSCE CSE (9.5 CGPA)
-&gt; recent     : Intern, SIRP @ Siemens · President @ CodeIO
-&gt; live apps  : 4 shipped · 0 trackers · strict CSP
-&gt; mantra     : Build with empathy. Engineer for scale.
-&gt; status     : Coffee loaded. Terminals open. Shipping.</code></pre>
-      <p class="modal-foot">Triggered via <code>whoami</code> / <code>codeio</code> or <code>// sk</code> · press <code>ESC</code> to close.</p>
+      <pre class="easter-pre"><code>user    : Surya Krishna (suryakrishna17)
+college : B.M.S. College of Engineering (9.5 CGPA)
+recent  : Intern, SIRP @ Siemens · President @ CodeIO
+shipped : 4 live apps · strict CSP · zero trackers
+motto   : Build with empathy. Engineer for scale.</code></pre>
+      <p class="modal-note">Opened via <code>whoami</code>, <code>codeio</code>, or <code>~</code>. Press <code>Esc</code> to close.</p>
     </div>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>

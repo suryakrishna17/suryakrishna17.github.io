@@ -5,6 +5,71 @@
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* -------------------------------------------------------------------------
+     0. Once-per-Session Minimalist Preloader (xplict inspired)
+     ------------------------------------------------------------------------- */
+  const introLoader = document.getElementById("intro-loader");
+  if (introLoader) {
+    let seen = false;
+    try {
+      seen = window.sessionStorage.getItem("sk_intro_seen") === "1";
+    } catch {
+      seen = false;
+    }
+    if (seen || reducedMotion) {
+      introLoader.classList.add("is-done");
+    } else {
+      window.setTimeout(() => {
+        introLoader.classList.add("is-done");
+        try {
+          window.sessionStorage.setItem("sk_intro_seen", "1");
+        } catch {
+          // ignore storage restrictions
+        }
+      }, 850);
+    }
+  }
+
+  /* -------------------------------------------------------------------------
+     0b. Top Scroll Progress Hairline + Floating Back-to-Top Button
+     ------------------------------------------------------------------------- */
+  const scrollBar = document.getElementById("scroll-progress");
+  const backToTop = document.getElementById("back-to-top");
+  const updateScrollUI = () => {
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    if (scrollBar) scrollBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    if (backToTop) backToTop.classList.toggle("is-visible", window.scrollY > 520);
+  };
+  window.addEventListener("scroll", updateScrollUI, { passive: true });
+  updateScrollUI();
+  backToTop?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+  });
+
+  /* -------------------------------------------------------------------------
+     0c. Ambient Radial Spotlight on Dark CAD Surfaces
+     ------------------------------------------------------------------------- */
+  if (finePointer && !reducedMotion) {
+    document.querySelectorAll(".cad-dark").forEach((surface) => {
+      surface.classList.add("spotlight-surface");
+      surface.addEventListener(
+        "pointermove",
+        (e) => {
+          const rect = surface.getBoundingClientRect();
+          surface.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(0)}px`);
+          surface.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(0)}px`);
+          surface.classList.add("is-spot-active");
+        },
+        { passive: true }
+      );
+      surface.addEventListener("pointerleave", () => {
+        surface.classList.remove("is-spot-active");
+      });
+    });
+  }
+
+  /* -------------------------------------------------------------------------
      1. Cooth × Minoic Dual-Layer Interactive Custom Cursor
         (Concentric filled core + trailing outer stroke ring + hover labels)
      ------------------------------------------------------------------------- */
@@ -370,4 +435,87 @@
 
   document.getElementById("copy-email-btn")?.addEventListener("click", copyEmail);
   document.getElementById("copy-email-top")?.addEventListener("click", copyEmail);
+
+  /* -------------------------------------------------------------------------
+     9. Live GitHub Stats Badge (safe fallback if rate-limited / offline)
+     ------------------------------------------------------------------------- */
+  const ghStatsText = document.getElementById("gh-stats-text");
+  if (ghStatsText && window.fetch) {
+    window
+      .fetch("https://api.github.com/users/suryakrishna17", {
+        headers: { Accept: "application/vnd.github+json" },
+      })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || typeof data.public_repos !== "number") return;
+        const updated = data.updated_at
+          ? new Date(data.updated_at).toLocaleDateString("en-US", { month: "short", year: "numeric" })
+          : "Dec 2026";
+        ghStatsText.textContent = `${data.public_repos} public repos · updated ${updated}`;
+      })
+      .catch(() => {
+        // retain hardcoded fallback text
+      });
+  }
+
+  /* -------------------------------------------------------------------------
+     10. Interactive Radar Vertex Readout
+     ------------------------------------------------------------------------- */
+  const radarReadout = document.getElementById("radar-readout");
+  document.querySelectorAll(".radar-pt").forEach((pt) => {
+    pt.addEventListener("pointerenter", () => {
+      if (radarReadout) radarReadout.textContent = pt.getAttribute("data-label") || "ALL DOMAINS";
+    });
+    pt.addEventListener("pointerleave", () => {
+      if (radarReadout) radarReadout.textContent = "ALL DOMAINS";
+    });
+  });
+
+  /* -------------------------------------------------------------------------
+     11. /now Modal & Hidden Easter Egg (whoami / codeio / // sk)
+     ------------------------------------------------------------------------- */
+  const nowModal = document.getElementById("now-modal");
+  const easterModal = document.getElementById("easter-modal");
+
+  const setDialogOpen = (modal, open) => {
+    if (!modal) return;
+    modal.hidden = !open;
+    if (open) {
+      modal.querySelector("[data-close-modal]")?.focus();
+    }
+  };
+
+  document.getElementById("open-now-btn")?.addEventListener("click", () => setDialogOpen(nowModal, true));
+  document.getElementById("easter-trigger")?.addEventListener("click", () => setDialogOpen(easterModal, true));
+
+  document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-close-modal");
+      setDialogOpen(document.getElementById(id), false);
+    });
+  });
+
+  [nowModal, easterModal].forEach((m) => {
+    m?.addEventListener("click", (e) => {
+      if (e.target === m) setDialogOpen(m, false);
+    });
+  });
+
+  let keyBuf = "";
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (nowModal && !nowModal.hidden) setDialogOpen(nowModal, false);
+      if (easterModal && !easterModal.hidden) setDialogOpen(easterModal, false);
+      return;
+    }
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key.length === 1) {
+      keyBuf = (keyBuf + e.key.toLowerCase()).slice(-8);
+      if (keyBuf.endsWith("whoami") || keyBuf.endsWith("codeio")) {
+        keyBuf = "";
+        setDialogOpen(easterModal, true);
+      }
+    }
+  });
 })();

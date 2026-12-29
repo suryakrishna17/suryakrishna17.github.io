@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:; object-src 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'self' mailto:; object-src 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Surya Krishna — Agentic AI, Edge Telemetry &amp; Pure-JVM Systems</title>
   <meta name="description" content="Portfolio of Surya Krishna — B.E. CSE at BMSCE (9.5 CGPA), Ex-Intern at Siemens (SIRP), President at CodeIO. Engineering agentic AI, clinical speech DSP, edge-AI, and pure-JVM systems." />
@@ -13,6 +13,18 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="theme-cad">
+  <!-- Once-per-session Minimalist Preloader -->
+  <div class="intro-loader" id="intro-loader" aria-hidden="true">
+    <div class="intro-inner">
+      <div class="intro-code">SK // 2026</div>
+      <div class="intro-motto">Build with empathy. <em>Ship hardened systems.</em></div>
+      <div class="intro-bar"><span class="intro-bar-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <!-- Custom Cooth × Minoic Dual-Layer Interactive Cursor -->
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
     <span class="cursor-label" id="cursor-label"></span>
@@ -130,6 +142,12 @@
 
       <!-- Minoic Giant Cropped Bottom Watermark -->
       <div class="hero-watermark" aria-hidden="true">SURYA</div>
+
+      <!-- Minimalist Animated Scroll Cue -->
+      <a href="#about" class="hero-scroll-cue" aria-label="Scroll to overview" data-cursor="SCROLL">
+        <span class="mouse-pill" aria-hidden="true"><span class="mouse-wheel"></span></span>
+        <span class="scroll-cue-label">SCROLL</span>
+      </a>
     </section>
 
     <!-- 2. EDITORIAL SNAPSHOT & STATS (Cooth "Where We Come In" gallery white band) -->
@@ -152,6 +170,12 @@
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
             <button type="button" class="link-quiet" id="copy-email-top" data-cursor="COPY">suryakrishnalko@gmail.com</button>
+          </div>
+          <!-- Live GitHub Stats Pill (api.github.com with static fallback) -->
+          <div class="gh-live-pill" id="gh-live-pill" aria-live="polite">
+            <span class="gh-dot" aria-hidden="true"></span>
+            <span id="gh-stats-text">8 public repos · active Dec 2026</span>
+            <span class="gh-src">GITHUB</span>
           </div>
         </div>
 
@@ -409,7 +433,99 @@
       </div>
     </section>
 
-    <!-- 5. COOTH DIFFERENCE ATMOSPHERIC BAND (Experience & Leadership Highlights) -->
+    <!-- 5. ENGINEERING RADAR & TOOLS/SETUP (Pure inline SVG hexagonal radar on CAD dark) -->
+    <section class="section-radar cad-dark" id="stack">
+      <div class="container">
+        <div class="radar-head">
+          <p class="eyebrow eyebrow-orange">
+            <span class="eyebrow-dot dot-orange" aria-hidden="true"></span>
+            Capabilities &amp; setup
+          </p>
+          <h2 class="section-h2-light">
+            What I <em>reach</em> for when building.
+          </h2>
+        </div>
+
+        <div class="radar-grid">
+          <div class="radar-card" data-cursor="RADAR">
+            <div class="radar-card-top">
+              <span class="mono-k">6-AXIS DOMAIN PROFILE</span>
+              <span class="ds-marker marker-orange radar-chip" id="radar-readout">ALL DOMAINS</span>
+            </div>
+            <svg viewBox="0 0 380 320" class="radar-svg" role="img" aria-label="6-axis engineering radar showing strengths across Agentic AI, Speech DSP, Pure-JVM, Edge C++, Full-Stack, and AppSec">
+              <!-- Concentric Hex Grid -->
+              <g class="radar-grid-rings" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1">
+                <polygon points="190,46 289,103 289,217 190,274 91,217 91,103"/>
+                <polygon points="190,84 256,122 256,198 190,236 124,198 124,122"/>
+                <polygon points="190,122 223,141 223,179 190,198 157,179 157,141"/>
+                <line x1="190" y1="160" x2="190" y2="46"/>
+                <line x1="190" y1="160" x2="289" y2="103"/>
+                <line x1="190" y1="160" x2="289" y2="217"/>
+                <line x1="190" y1="160" x2="190" y2="274"/>
+                <line x1="190" y1="160" x2="91" y2="217"/>
+                <line x1="190" y1="160" x2="91" y2="103"/>
+              </g>
+              <!-- Data Polygon (94, 88, 90, 82, 92, 86) -->
+              <polygon class="radar-area" id="radar-area" points="190,53 277,110 279,211 190,254 99,213 105,111" fill="rgba(248,124,29,0.22)" stroke="#f87c1d" stroke-width="2"/>
+              <!-- Data Vertices -->
+              <g class="radar-pts">
+                <circle class="radar-pt" data-label="AGENTIC AI · 94" cx="190" cy="53" r="4.5" fill="#f87c1d"/>
+                <circle class="radar-pt" data-label="SPEECH DSP · 88" cx="277" cy="110" r="4.5" fill="#f87c1d"/>
+                <circle class="radar-pt" data-label="PURE-JVM · 90" cx="279" cy="211" r="4.5" fill="#f87c1d"/>
+                <circle class="radar-pt" data-label="EDGE / C++ · 82" cx="190" cy="254" r="4.5" fill="#f87c1d"/>
+                <circle class="radar-pt" data-label="FULL-STACK · 92" cx="99" cy="213" r="4.5" fill="#f87c1d"/>
+                <circle class="radar-pt" data-label="APPSEC · 86" cx="105" cy="111" r="4.5" fill="#f87c1d"/>
+              </g>
+              <!-- Labels -->
+              <g class="radar-labels" font-family="JetBrains Mono, monospace" font-size="10.5" fill="rgba(255,255,255,0.82)">
+                <text x="190" y="28" text-anchor="middle">AGENTIC AI</text>
+                <text x="300" y="101" text-anchor="start">SPEECH DSP</text>
+                <text x="300" y="224" text-anchor="start">PURE-JVM</text>
+                <text x="190" y="298" text-anchor="middle">EDGE / C++</text>
+                <text x="80" y="224" text-anchor="end">FULL-STACK</text>
+                <text x="80" y="101" text-anchor="end">APPSEC</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="setup-card">
+            <span class="mono-k setup-k">TOOLS &amp; SETUP // DAILY DRIVER</span>
+            <div class="setup-list">
+              <div class="setup-row">
+                <span class="setup-key">LANGUAGES</span>
+                <span class="setup-val">Python · Java 25 · TypeScript · C++ · C · SQL</span>
+              </div>
+              <div class="setup-row">
+                <span class="setup-key">SYSTEMS</span>
+                <span class="setup-val">Spring Boot 4 · FastAPI · React 19 · Cloudflare Workers</span>
+              </div>
+              <div class="setup-row">
+                <span class="setup-key">AI &amp; EDGE</span>
+                <span class="setup-val">Groq Whisper · Praat C++ · XGBoost · Isolation Forest · ESP32</span>
+              </div>
+              <div class="setup-row">
+                <span class="setup-key">DATA &amp; INFRA</span>
+                <span class="setup-val">PostgreSQL 18 · Redis · Flyway · Docker · Render · Vercel</span>
+              </div>
+              <div class="setup-row">
+                <span class="setup-key">WORKFLOW</span>
+                <span class="setup-val">VS Code · Antigravity · Git · GitHub Actions · Postman</span>
+              </div>
+              <div class="setup-row">
+                <span class="setup-key">SECURITY</span>
+                <span class="setup-val">CSP / HSTS · BCrypt · Merkle Audit · SSRF Guards</span>
+              </div>
+            </div>
+            <div class="setup-footer">
+              <span class="mono-k">HINT</span>
+              <span class="setup-hint">Try typing <code>whoami</code> or <code>codeio</code> anywhere.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COOTH DIFFERENCE ATMOSPHERIC BAND (Vertical Timeline + Credentials) -->
     <section class="section-difference" id="experience">
       <div class="container diff-inner">
         <p class="eyebrow eyebrow-cream">
@@ -430,38 +546,54 @@
           <span>President @ CodeIO</span>
         </div>
 
-        <!-- Clean Cooth-style FAQ/Details Accordion -->
+        <!-- Minimalist Vertical Experience Timeline (xplict inspired) -->
+        <ol class="exp-timeline">
+          <li class="tl-item">
+            <div class="tl-date">SEP – NOV 2026</div>
+            <div class="tl-node" aria-hidden="true"></div>
+            <div class="tl-body">
+              <span class="tl-org">SIEMENS · SIRP INTERNSHIP</span>
+              <h3>Agentic AI &amp; <em>GridWatch</em></h3>
+              <p>Built a multi-agent Python system for autonomous fault detection and load balancing in smart energy grids (monitoring, diagnostic, response planning &amp; safety supervisor agents), and delivered <strong>GridWatch</strong> in Mendix for automated technician dispatch.</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-date">2025 – PRESENT</div>
+            <div class="tl-node" aria-hidden="true"></div>
+            <div class="tl-body">
+              <span class="tl-org">CODEIO · B.M.S. COLLEGE OF ENGINEERING</span>
+              <h3>President — <em>50-Member Society</em></h3>
+              <p>Leading club strategy, hands-on engineering workshops, and campus technical initiatives across full-stack, AI, and competitive programming tracks.</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-date">2025 – 2026</div>
+            <div class="tl-node" aria-hidden="true"></div>
+            <div class="tl-body">
+              <span class="tl-org">MARQUEE EVENTS · BENGALURU</span>
+              <h3>Hackathon <em>Organizer</em></h3>
+              <p>Co-organized the <strong>Databricks Hackathon</strong> and <strong>Open BLR Hackathon</strong> — a 24-hour build sprint with 200+ participants and a ₹3 Lakh prize pool.</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-date">2025 – PRESENT</div>
+            <div class="tl-node" aria-hidden="true"></div>
+            <div class="tl-body">
+              <span class="tl-org">PLACEMENT CELL · BMSCE</span>
+              <h3>Placement <em>Coordinator</em></h3>
+              <p>Coordinating campus recruitment drives, scheduling, and communication between students, faculty, and engineering recruiters.</p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Clean Cooth-style Certifications Accordion -->
         <div class="faq-list" id="faq-list">
-          <div class="faq-item is-open">
-            <button type="button" class="faq-q" aria-expanded="true" aria-controls="faq-1" data-cursor="TOGGLE">
-              <span>Intern, SIRP — <em>Siemens</em> <small>Sep 2026 – Nov 2026</small></span>
-              <span class="faq-chev" aria-hidden="true"></span>
-            </button>
-            <div class="faq-a" id="faq-1">
-              <div class="faq-a-inner">
-                <p>Built an agentic AI system in Python for autonomous fault detection and load balancing in smart energy grids — coordinating monitoring/forecasting, diagnostic, response planning, and safety supervisor agents. Also delivered <strong>GridWatch</strong>, a Mendix application for automated power-grid fault detection and technician dispatch.</p>
-              </div>
-            </div>
-          </div>
-
           <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-2" data-cursor="TOGGLE">
-              <span>President — <em>CodeIO (BMSCE)</em> <small>50-Member Society</small></span>
-              <span class="faq-chev" aria-hidden="true"></span>
-            </button>
-            <div class="faq-a" id="faq-2">
-              <div class="faq-a-inner">
-                <p>Leading a 50-member technical society driving engineering workshops, hackathons, and campus strategy. Organized marquee events including the <strong>Databricks Hackathon</strong> and <strong>Open BLR Hackathon</strong> (24-hour event, 200+ participants, ₹3 Lakh prize pool), and serve as <strong>Placement Coordinator</strong>.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-3" data-cursor="TOGGLE">
+            <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-certs" data-cursor="CERTS">
               <span>Verified Certifications — <em>Siemens &amp; Google Cloud</em> <small>05 Credentials</small></span>
               <span class="faq-chev" aria-hidden="true"></span>
             </button>
-            <div class="faq-a" id="faq-3">
+            <div class="faq-a" id="faq-certs">
               <div class="faq-a-inner">
                 <div class="cert-chips">
                   <span>01 · Machine Learning Professional — RapidMiner (Siemens)</span>
@@ -547,13 +679,14 @@
           <a href="#hero">Overview</a>
           <a href="#process">Process</a>
           <a href="#work">Selected Work</a>
+          <a href="#stack">Capabilities</a>
           <a href="#experience">Experience</a>
-          <a href="https://github.com/suryakrishna17" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <button type="button" class="footer-text-btn" id="open-now-btn" data-cursor="NOW">Now ↗</button>
         </div>
       </div>
       <div class="footer-wordmark" aria-hidden="true">Surya</div>
       <div class="footer-bottom">
-        <span>© 2026 Surya Krishna · B.M.S. College of Engineering, Bengaluru</span>
+        <span>© 2026 Surya Krishna · BMSCE, Bengaluru <button type="button" class="easter-trigger" id="easter-trigger" aria-label="Open developer colophon">// sk</button></span>
         <div class="footer-socials">
           <a href="https://github.com/suryakrishna17" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/surya-krishna17" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -562,6 +695,63 @@
       </div>
     </div>
   </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" data-cursor="TOP">
+    <span aria-hidden="true">↑</span>
+  </button>
+
+  <!-- Dedicated /now Modal (nownownow pattern) -->
+  <div class="modal-backdrop" id="now-modal" hidden>
+    <div class="modal-card cad-dark" role="dialog" aria-modal="true" aria-labelledby="now-title">
+      <div class="modal-head">
+        <div>
+          <span class="ds-marker marker-orange">NOW // DEC 2026</span>
+          <h2 class="modal-title" id="now-title">What I&apos;m doing <em>now.</em></h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="now-modal" aria-label="Close Now dialog">×</button>
+      </div>
+      <div class="now-grid">
+        <div class="now-block">
+          <span class="mono-k">CURRENT STATUS</span>
+          <p>Final stretch of 5th semester B.E. CSE at BMSCE (9.5 CGPA), actively interviewing for SWE &amp; AI/ML internships.</p>
+        </div>
+        <div class="now-block">
+          <span class="mono-k">ACTIVELY BUILDING</span>
+          <p>Scaling <strong>SpeakSense v3.2</strong> (Redis workers, acoustic screening), refining <strong>VeriScope</strong>, and shipping pure-JVM patterns inside <strong>JavaHire</strong>.</p>
+        </div>
+        <div class="now-block">
+          <span class="mono-k">LEARNING</span>
+          <p>Distributed systems reliability, evaluation harnesses for multi-agent AI, and lean edge inference on microcontrollers.</p>
+        </div>
+        <div class="now-block">
+          <span class="mono-k">OPEN TO</span>
+          <p>High-ownership backend, systems, edge-AI, and applied ML internships in Bengaluru or remote.</p>
+        </div>
+      </div>
+      <p class="modal-foot">Last updated · December 2026 · Bengaluru, India</p>
+    </div>
+  </div>
+
+  <!-- Hidden Easter Egg Terminal Overlay (whoami / codeio / footer // sk) -->
+  <div class="modal-backdrop" id="easter-modal" hidden>
+    <div class="modal-card easter-card cad-dark" role="dialog" aria-modal="true" aria-labelledby="easter-title">
+      <div class="modal-head">
+        <div>
+          <span class="ds-marker marker-blue">EASTER EGG // UNLOCKED</span>
+          <h2 class="modal-title" id="easter-title">$ whoami <em>--verbose</em></h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="easter-modal" aria-label="Close terminal dialog">×</button>
+      </div>
+      <pre class="easter-pre"><code>&gt; user       : Surya Krishna (suryakrishna17)
+&gt; origin     : Bengaluru, IN · BMSCE CSE (9.5 CGPA)
+&gt; recent     : Intern, SIRP @ Siemens · President @ CodeIO
+&gt; live apps  : 4 shipped · 0 trackers · strict CSP
+&gt; mantra     : Build with empathy. Engineer for scale.
+&gt; status     : Coffee loaded. Terminals open. Shipping.</code></pre>
+      <p class="modal-foot">Triggered via <code>whoami</code> / <code>codeio</code> or <code>// sk</code> · press <code>ESC</code> to close.</p>
+    </div>
+  </div>
 
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surya Krishna — Systems, Agentic AI &amp; Full-Stack Engineer</title>
+  <meta name="description" content="Portfolio of Surya Krishna, CS Undergrad at BMSCE (9.5 CGPA), Ex-Intern at Siemens (SIRP), President at CodeIO. Building agentic, edge-AI, and hardened full-stack systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Splash Preloader -->
+  <div id="gr-loader" aria-hidden="true">
+    <div class="loader-inner">
+      <svg class="brand-mark loader-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M4 6H22L28 12V26H10L4 20V6Z" stroke="#FFFFFF" stroke-width="1.5"/>
+        <path d="M10 12H22M10 16H19M10 20H16" stroke="#EFC340" stroke-width="1.5"/>
+        <circle cx="22" cy="20" r="2" fill="#91E4BA"/>
+      </svg>
+      <div class="loader-title" id="loader-title">Surya Krishna</div>
+      <div class="loader-sub" id="loader-sub">BMSCE · CSE · CGPA 9.50</div>
+    </div>
+  </div>
+
+  <!-- Transition Curtain -->
+  <div id="page-curtain" aria-hidden="true"></div>
+
+  <!-- Sticky Top Navbar -->
+  <header class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Surya Krishna — Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M4 6H22L28 12V26H10L4 20V6Z" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path d="M10 12H22M10 16H19M10 20H16" stroke="#EFC340" stroke-width="1.5"/>
+          <circle cx="22" cy="20" r="2" fill="#91E4BA"/>
+        </svg>
+      </a>
+
+      <div class="nav-cluster">
+        <span class="nav-tagline" id="nav-tagline" aria-hidden="true">AGENTIC, EDGE-AI &amp; FULL-STACK SYSTEMS.</span>
+        <button class="nav-right" id="menu-toggle" type="button" aria-expanded="false" aria-controls="gm-panel">
+          <span class="nav-plus" aria-hidden="true">+</span>
+          <span class="nav-menu-label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Diagonal Clip-Path Menu Drawer -->
+  <div class="gm-backdrop" id="gm-backdrop" hidden></div>
+  <nav class="gm-panel" id="gm-panel" aria-label="Primary navigation" aria-hidden="true">
+    <div class="gm-header">
+      <span class="mono-eyebrow gm-eyebrow">NAVIGATION // SURYAKRISHNA17</span>
+      <button class="gm-close" id="menu-close" type="button" aria-label="Close navigation menu">×</button>
+    </div>
+    <ul class="gm-list" id="gm-list">
+      <li><a class="gm-link" href="#capabilities"><span class="gm-idx">01</span><span class="gm-slash">/</span><span>Capabilities</span></a></li>
+      <li><a class="gm-link" href="#metrics"><span class="gm-idx">02</span><span class="gm-slash">/</span><span>Metrics</span></a></li>
+      <li><a class="gm-link" href="#projects"><span class="gm-idx">03</span><span class="gm-slash">/</span><span>Selected Work</span></a></li>
+      <li><a class="gm-link" href="#experience"><span class="gm-idx">04</span><span class="gm-slash">/</span><span>Experience</span></a></li>
+      <li><a class="gm-link" href="#credentials"><span class="gm-idx">05</span><span class="gm-slash">/</span><span>Credentials</span></a></li>
+      <li><a class="gm-link" href="#contact"><span class="gm-idx">06</span><span class="gm-slash">/</span><span>Contact</span></a></li>
+    </ul>
+    <div class="gm-meta">
+      <a href="https://github.com/suryakrishna17" target="_blank" rel="noreferrer" class="gm-meta-link">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/surya-krishna17" target="_blank" rel="noreferrer" class="gm-meta-link">LinkedIn ↗</a>
+      <a href="mailto:suryakrishnalko@gmail.com" class="gm-meta-link">Email ↗</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero + 01-03 Capabilities Grid -->
+    <section class="section-hero" id="hero">
+      <div class="container">
+        <div class="hero-box">
+          <div class="dash-row dash-right hero-dash-top" aria-hidden="true">
+            <span class="dash"></span>
+          </div>
+
+          <h1 class="hero-heading" id="hero-heading" data-text="If one system can move the needle, imagine what shipped intelligence can do.">
+            If one system can move the needle, imagine what shipped intelligence can do.
+          </h1>
+
+          <div class="hero-meta-row">
+            <div class="hero-identity">
+              <span class="mono-eyebrow status-live"><span class="dot-mint" aria-hidden="true"></span>OPEN TO SWE &amp; AI/ML INTERNSHIPS</span>
+              <p class="hero-sub">Surya Krishna — B.E. CSE @ B.M.S. College of Engineering (9.5 CGPA) · Ex-Intern, SIRP @ Siemens · President @ CodeIO</p>
+            </div>
+            <div class="hero-actions">
+              <a href="#projects" class="btn-sharp btn-primary">Explore Work <span aria-hidden="true">↓</span></a>
+              <a href="https://github.com/suryakrishna17" target="_blank" rel="noreferrer" class="btn-sharp btn-ghost">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="dash-row dash-left hero-dash-bottom" aria-hidden="true">
+            <span class="dash"></span>
+          </div>
+        </div>
+
+        <!-- 3-Column Feature Cards (matching greater.co .icon-cards) -->
+        <div class="icon-cards" id="capabilities">
+          <!-- Card 01: Agentic & Regulatory AI -->
+          <article class="icon-card">
+            <div class="card-index">01</div>
+            <div class="card-visual" aria-hidden="true">
+              <div class="viz-panel viz-gantt">
+                <div class="viz-topbar">
+                  <span class="viz-live"><span class="dot-mint"></span>LIVE</span>
+                  <span class="viz-meta">4 agents · 24 rules</span>
+                </div>
+                <div class="viz-date">
+                  <span>SIEMENS · VERISCOPE</span>
+                  <span class="viz-mint" id="live-clock">12:00:00</span>
+                </div>
+                <div class="gantt-rows">
+                  <div class="gantt-row">
+                    <div class="gantt-label">
+                      <strong>Monitor</strong>
+                      <span>Grid telemetry</span>
+                    </div>
+                    <div class="gantt-track">
+                      <span class="g-block g-1"></span>
+                      <span class="g-block g-2 g-active">Forecast</span>
+                      <span class="g-node"></span>
+                    </div>
+                  </div>
+                  <div class="gantt-row">
+                    <div class="gantt-label">
+                      <strong>Verify</strong>
+                      <span>APH Clause 2.4</span>
+                    </div>
+                    <div class="gantt-track">
+                      <span class="g-block g-3">OCR</span>
+                      <span class="g-block g-4 g-active">Rule</span>
+                      <span class="g-node"></span>
+                    </div>
+                  </div>
+                  <div class="gantt-row">
+                    <div class="gantt-label">
+                      <strong>Supervisor</strong>
+                      <span>Hash audit log</span>
+                    </div>
+                    <div class="gantt-track">
+                      <span class="g-block g-5">SHA-256</span>
+                      <span class="g-block g-6 g-active">Gate</span>
+                      <span class="g-node"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="gantt-scanline"></div>
+              </div>
+            </div>
+            <h2 class="icon-card-title">Agentic &amp; Regulatory AI</h2>
+            <p class="icon-card-body">Multi-agent Python orchestration for Siemens smart energy grids and evidence-grounded compliance copilots with deterministic rules, bounding-box OCR, and SHA-256 Merkle audit chains.</p>
+          </article>
+
+          <!-- Card 02: Speech DSP & Edge-AI -->
+          <article class="icon-card">
+            <div class="card-index">02</div>
+            <div class="card-visual" aria-hidden="true">
+              <div class="viz-panel viz-telemetry">
+                <div class="viz-topbar">
+                  <span class="viz-live"><span class="dot-gold"></span>DSP + MCU</span>
+                  <span class="viz-meta">16kHz · ESP32</span>
+                </div>
+                <svg class="wave-svg" viewBox="0 0 320 90" fill="none">
+                  <path d="M0 45H320" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 4"/>
+                  <path d="M0 20H320M0 70H320" stroke="rgba(255,255,255,0.06)"/>
+                  <path class="signal-path" d="M0 45 C14 45, 22 18, 36 45 C50 72, 58 10, 72 45 C86 80, 96 22, 110 45 C124 68, 134 30, 148 45 C162 60, 174 14, 188 45 C202 76, 212 20, 226 45 C240 70, 252 32, 266 45 C280 58, 294 24, 320 45" stroke="#91E4BA" stroke-width="1.6"/>
+                  <circle class="signal-dot" cx="148" cy="45" r="4" fill="#EFC340"/>
+                </svg>
+                <div class="tel-log">
+                  <div class="tel-row"><span>PRAAT_F0_MED</span><span class="viz-mint">142.8 Hz</span></div>
+                  <div class="tel-row"><span>SHIMMER_DB</span><span>0.69 dB</span></div>
+                  <div class="tel-row"><span>WHISPER_LANG</span><span class="viz-gold">99+ AUTO</span></div>
+                  <div class="tel-row"><span>ESP32_IF</span><span>BIT-VERIFIED</span></div>
+                </div>
+              </div>
+            </div>
+            <h2 class="icon-card-title">Speech DSP &amp; Edge-AI</h2>
+            <p class="icon-card-body">Language-agnostic clinical acoustics extracting 86 vocal biomarkers in 23 ms via Praat C++, paired with Groq Whisper ASR and bit-verified ESP32 C++ anomaly detection.</p>
+          </article>
+
+          <!-- Card 03: Pure-JVM & Hardened Systems -->
+          <article class="icon-card">
+            <div class="card-index">03</div>
+            <div class="card-visual" aria-hidden="true">
+              <div class="viz-panel viz-graph">
+                <div class="viz-topbar">
+                  <span class="viz-live"><span class="dot-mint"></span>MESH</span>
+                  <span class="viz-meta">AppSec · Edge</span>
+                </div>
+                <svg class="mesh-svg" viewBox="0 0 320 190" fill="none">
+                  <g stroke="rgba(255,255,255,0.18)" stroke-width="1">
+                    <line x1="65" y1="45" x2="160" y2="95"/>
+                    <line x1="255" y1="45" x2="160" y2="95"/>
+                    <line x1="65" y1="145" x2="160" y2="95"/>
+                    <line x1="255" y1="145" x2="160" y2="95"/>
+                    <line x1="65" y1="45" x2="255" y2="45" stroke-dasharray="3 4"/>
+                    <line x1="65" y1="145" x2="255" y2="145" stroke-dasharray="3 4"/>
+                  </g>
+                  <line class="mesh-pulse" x1="65" y1="45" x2="160" y2="95" stroke="#91E4BA" stroke-width="1.5"/>
+                  <line class="mesh-pulse delay-1" x1="255" y1="145" x2="160" y2="95" stroke="#EFC340" stroke-width="1.5"/>
+                  <!-- Nodes -->
+                  <rect x="26" y="31" width="78" height="28" fill="#000" stroke="rgba(255,255,255,0.45)"/>
+                  <text x="65" y="49" fill="#FFF" font-size="9" font-family="JetBrains Mono" text-anchor="middle">JAVA 25</text>
+
+                  <rect x="216" y="31" width="78" height="28" fill="#000" stroke="rgba(255,255,255,0.45)"/>
+                  <text x="255" y="49" fill="#FFF" font-size="9" font-family="JetBrains Mono" text-anchor="middle">WORKERS</text>
+
+                  <rect x="114" y="79" width="92" height="32" fill="#000" stroke="#EFC340"/>
+                  <text x="160" y="99" fill="#EFC340" font-size="9.5" font-family="JetBrains Mono" text-anchor="middle">API CORE</text>
+
+                  <rect x="26" y="131" width="78" height="28" fill="#000" stroke="rgba(255,255,255,0.45)"/>
+                  <text x="65" y="149" fill="#91E4BA" font-size="9" font-family="JetBrains Mono" text-anchor="middle">PG 18</text>
+
+                  <rect x="216" y="131" width="78" height="28" fill="#000" stroke="rgba(255,255,255,0.45)"/>
+                  <text x="255" y="149" fill="#FFF" font-size="9" font-family="JetBrains Mono" text-anchor="middle">CSP/HSTS</text>
+                </svg>
+              </div>
+            </div>
+            <h2 class="icon-card-title">Pure-JVM &amp; Hardened Systems</h2>
+            <p class="icon-card-body">Production-ready Java 25 LTS &amp; Spring Boot 4 services on Virtual Threads, Cloudflare Workers + Workers AI apps, Flyway migrations, OpenAPI 3.1, and strict AppSec hardening.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Dash + Kinetic Wave Statement -->
+    <div class="container dash-row-spacer">
+      <div class="dash-row dash-right" aria-hidden="true"><span class="dash"></span></div>
+    </div>
+
+    <section class="section-wave" aria-label="Engineering philosophy">
+      <canvas id="wave-canvas" aria-hidden="true"></canvas>
+      <div class="wv-rows" id="wv-rows">
+        <div class="wv-row" data-dir="1">BUILD WITH EMPATHY.</div>
+        <div class="wv-row" data-dir="-1">ENGINEER <span class="wv-box">FOR</span> SCALE.</div>
+        <div class="wv-row" data-dir="1">SHIP <span class="wv-box">HARDENED</span> SYSTEMS.</div>
+      </div>
+    </section>
+
+    <!-- Left Dash + 2x2 Chamfered Stat Cards -->
+    <div class="container dash-row-tight">
+      <div class="dash-row dash-left" aria-hidden="true"><span class="dash"></span></div>
+    </div>
+
+    <section class="section-data" id="metrics">
+      <div class="container">
+        <h2 class="section-heading">What execution looks like.</h2>
+        <div class="data-grid">
+          <article class="data-card" tabindex="0">
+            <div class="data-index">01</div>
+            <div class="data-figure">9.5</div>
+            <div class="data-label">CGPA in B.E. CSE @ BMSCE, Bengaluru</div>
+          </article>
+
+          <article class="data-card" tabindex="0">
+            <div class="data-index">02</div>
+            <div class="data-figure">224×</div>
+            <div class="data-label">faster pitch tracking via Praat C++ (23 ms)</div>
+          </article>
+
+          <article class="data-card" tabindex="0">
+            <div class="data-index">03</div>
+            <div class="data-figure">86</div>
+            <div class="data-label">language-agnostic clinical speech biomarkers</div>
+          </article>
+
+          <article class="data-card" tabindex="0">
+            <div class="data-index">04</div>
+            <div class="data-figure">0</div>
+            <div class="data-label">HTML, CSS, or JS files in pure-JVM JavaHire</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work — /outcomes Chamfered Expandable Case Studies -->
+    <section class="section-projects" id="projects">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <span class="mono-eyebrow eyebrow-gold">SELECTED WORK // 2025–2026</span>
+            <h2 class="section-heading section-heading-tight">Systems shipped to production.</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">ALL (06)</button>
+            <button class="filter-btn" type="button" data-filter="ai" role="tab" aria-selected="false">AI / ML</button>
+            <button class="filter-btn" type="button" data-filter="edge" role="tab" aria-selected="false">EDGE / JVM</button>
+            <button class="filter-btn" type="button" data-filter="fullstack" role="tab" aria-selected="false">FULL-STACK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infinite Grayscale Tech Stack Marquee -->
+      <div class="oc-logos" aria-hidden="true">
+        <div class="oc-marquee-track">
+          <span>PYTHON 3.12</span>
+          <span>JAVA 25 LTS</span>
+          <span>SPRING BOOT 4</span>
+          <span>FASTAPI</span>
+          <span>REACT 19</span>
+          <span>TYPESCRIPT</span>
+          <span>CLOUDFLARE WORKERS</span>
+          <span>POSTGRESQL 18</span>
+          <span>DOCKER</span>
+          <span>ESP32 C++</span>
+          <span>GROQ WHISPER</span>
+          <span>PRAAT C++</span>
+          <span>XGBOOST</span>
+          <span>MENDIX</span>
+          <!-- duplicated for seamless loop -->
+          <span>PYTHON 3.12</span>
+          <span>JAVA 25 LTS</span>
+          <span>SPRING BOOT 4</span>
+          <span>FASTAPI</span>
+          <span>REACT 19</span>
+          <span>TYPESCRIPT</span>
+          <span>CLOUDFLARE WORKERS</span>
+          <span>POSTGRESQL 18</span>
+          <span>DOCKER</span>
+          <span>ESP32 C++</span>
+          <span>GROQ WHISPER</span>
+          <span>PRAAT C++</span>
+          <span>XGBOOST</span>
+          <span>MENDIX</span>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="oc-list" id="oc-list">
+          <!-- Case Study 01: VeriScope -->
+          <article class="oc-card" data-cat="ai fullstack" data-watermark="24">
+            <button class="oc-trigger" type="button" aria-expanded="false" aria-controls="oc-body-1">
+              <div class="oc-bg"><div class="oc-fill"></div></div>
+              <span class="oc-icon" aria-hidden="true">
+                <span class="oc-bar-h"></span>
+                <span class="oc-bar-v"></span>
+              </span>
+              <div class="oc-grid">
+                <div class="oc-left">
+                  <div class="oc-num">24</div>
+                  <div class="oc-cap">deterministic APH 2024–27 rules</div>
+                </div>
+                <div class="oc-right">
+                  <div class="oc-label">CASE STUDY 01 // SIH26261</div>
+                  <h3 class="oc-title">VeriScope — Evidence-grounded AI copilot for AICTE validation.</h3>
+                </div>
+              </div>
+            </button>
+            <div class="oc-body" id="oc-body-1" hidden>
+              <div class="oc-watermark" aria-hidden="true">24</div>
+              <div class="oc-body-grid">
+                <div class="oc-body-meta">
+                  <div class="oc-meta-item"><span class="mono-eyebrow">ROLE</span><span>Lead Systems &amp; AI Engineer</span></div>
+                  <div class="oc-meta-item"><span class="mono-eyebrow">TEST COVERAGE</span><span>153 automated tests · Playwright E2E</span></div>
+                  <div class="oc-meta-item"><span class="mono-eyebrow">STACK</span><span>Python 3.12 · Flask · React 19 · TypeScript · Docker</span></div>
+                </div>
+                <div class="oc-body-copy">
+                  <p>Built for Smart India Hackathon (SIH26261), VeriScope eliminates manual cross-checking across multi-page Land Deeds, Fire Safety NOCs, Building Fitness Certificates, and Affiliation Orders without falling for hallucinating black-box LLMs.</p>
+                  <p>Combines multi-tier spatial OCR (pdfplumber/pypdfium2 → Tesseract → Groq Vision fallback), 24 deterministic policy rules with exact <code>(x1,y1,x2,y2)</code> bounding-box provenance, prompt-injection defense, hard-gated human approval, and a SQLite-trigger backed SHA-256 hash-chained &amp; Merkle-verifiable audit trail.</p>
+                  <div class="oc-links">
+                    <a href="https://veriscope-pi.vercel.app" target="_blank" rel="noreferrer" class="oc-btn">Live Demo ↗</a>
+                    <a href="https://github.com/suryakrishna17/Veriscope" target="_blank" rel="noreferrer" class="oc-btn oc-btn-outline">GitHub Repo ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 02: SpeakSense -->
+          <article class="oc-card" data-cat="ai" data-watermark="99+">
+            <button class="oc-trigger" type="button" aria-expanded="false" aria-controls="oc-body-2">
+              <div class="oc-bg"><div class="oc-fill"></div></div>
+              <span class="oc-icon" aria-hidden="true">
+                <span class="oc-bar-h"></span>
+                <span class="oc-bar-v"></span>
+              </span>
+              <div class="oc-grid">
+                <div class="oc-left">
+                  <div class="oc-num">99+</div>
+                  <div class="oc-cap">Whisper languages + English translation</div>
+                </div>
+                <div class="oc-right">
+                  <div class="oc-label">CASE STUDY 02 // CLINICAL DSP · V3.2</div>
+                  <h3 class="oc-title">SpeakSense v3.2 — Universal speech diagnostic engine.</h3>
+                </div>
+              </div>
+            </button>
+            <div class="oc-body" id="oc-body-2" hidden>
+              <div class="oc-watermark" aria-hidden="true">99+</div>
+              <div class="oc-body-grid">
+                <div class="oc-body-meta">
+                  <div class="oc-meta-item"><span class="mono-eyebrow">BENCHMARK</span><span>23 ms Praat C++ pitch (vs 5.16 s librosa)</span></div>
+                  <div class="oc-meta-item"><span class="mono-eyebrow">CV SCORES</span><span>96.6% age · 92.5% gender (speaker-disjoint)</span></div>
+                  <div class="oc-meta-item"><span class="mono-eyebrow">STACK</span><span>FastAPI · Praat C++ · Groq Whisper · Redis · React 19</span></div>
+                </div>
+                <div class="oc-body-copy">
+                  <p>Extracts 86 language-agnostic vocal biomarkers (true dB shimmer, jitter, HNR, F0 contours, formants, MFCCs, SNR) in under 0.5 s while running comfortably within Render Free's 512 MB RAM ceiling.</p>
+                  <p>Now at v3.2 with SHA-256 analysis caching, Redis async job workers, optional Postgres store, Prometheus metrics, Groq Whisper Large v3 Turbo (99+ languages + English translation + RTL), Unicode PDF/SRT/VTT/CSV exports, 5 speaker-disjoint ML ensembles (emotion prosody, vocal fatigue &amp; disfluency screening), and transparent dataset-bias notes.</p>
+                  <div class="oc-links">
+                    <a href="https://speak-sense-eight.vercel.app" target="_blank" rel="noreferrer" class="oc-btn">Live Demo ↗</a>
+                    <a href="https://github.com/suryakrishna17/SpeakSense" target="_blank" rel="noreferrer" class="oc-btn oc-btn-outline">GitHub Repo ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 03: JavaHire -->
+          <article class="oc-card" data-cat="edge fullstack" data-watermark="65">
+            <button class="oc-trigger" type="button" aria-expanded="false" aria-controls="oc-body-3">
+              <div class="oc-bg"><div class="oc-fill"></div></div>
+              <span class="oc-icon" aria-hidden="true">
+                <span class="oc-bar-h"></span>
+                <span class="oc-bar-v"></span>
+              </span>
+              <div class="oc-grid">
+                <div class="oc-left">
+                  <div class="oc-num">65</div>
+                  <div class="oc-cap">pure Java files · 0 HTML/CSS/JS files</div>
+                </div>
+                <div class="oc-right">
+                  <div class="oc-label">CASE STUDY 03 // PURE JVM</div>
+                  <h3 class="oc-title">JavaHire — 100% pure-Java full-stack job portal.</h3>
+                </div>
+              </div>
+            </button>
+            <div class="oc-body" id="oc-body-3" hidden>
+              <div class="oc-watermark" aria-hidden="true">65</div>
+              <div class="oc-body-grid">
+                <div class="oc-body-meta">
+                  <div class="oc-meta-item"><span class="mono-eyebrow">RUNTIME</span><span>Java 25 LTS · Spring Boot 4.0.11</span></div>
+                  <div class="oc-meta-item"><span class="mono-eyebrow">DATABASE</span><span>Neon PostgreSQL 18 · Flyway Migrations</span></div>
+                  <div class="oc-meta-item"><span class="mono-eyebrow">SECURITY</span><span>BCrypt(12) · Magic-byte upload check · CSP/HSTS</span></div>
+                </div>
+                <div class="oc-body-copy">
+                  <p>Architected completely inside Java with a custom zero-dependency XSS-safe HTML5 AST DSL (<code>Html.java</code>), Java-served stylesheets and SVG icons, and native CSS/HTML interactions replacing frontend build pipelines entirely.</p>
+                  <p>Runs on Java 25 Virtual Threads, aggregates 90+ live jobs across 12 categories from Remotive, Jobicy, and Arbeitnow, enforces an enum hiring state machine, emits RFC 7807 ProblemDetail errors, exposes OpenAPI 3.1 Swagger UI, and streams live JVM telemetry.</p>
+                  <div class="oc-links">
+                    <a href="https://javahire-job-portal.onrender.com" target="_blank" rel="noreferrer" class="oc-btn">Live Demo ↗</a>
+                    <a href="https://github.com/suryakrishna17/JavaHire" target="_blank" rel="noreferrer" class="oc-btn oc-btn-outline">GitHub Repo ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 04: AstrumOracle -->
+          <article class="oc-card" data-cat="edge fullstack ai" data-watermark="337">
+            <button class="oc-trigger" type="button" aria-expanded="false" aria-controls="oc-body-4">
+              <div class="oc-bg"><div class="oc-fill"></div></div>
+              <span class="oc-icon" aria-hidden="true">
+                <span class="oc-bar-h"></span>
+                <span class="oc-bar-v"></span>
+              </span>
+              <div class="oc-grid">
+                <div class="oc-left">
+                  <div class="oc-num">337</div>
+                  <div class="oc-cap">bindu Ashtakavarga · JPL ephemeris math</div>
+                </div>
+                <div class="oc-right">
+                  <div class="oc-label">CASE STUDY 04 // EDGE WORKERS</div>
+                  <h3 class="oc-title">AstrumOracle — Dual-tradition astrology &amp; tarot observatory.</h3>
+                </div>
+              </div>
+            </button>
+            <div class="oc-body" id="oc-body-4" hidden>
+              <div class="oc-watermark" aria-hidden="true">337</div>
+              <div class="oc-body-grid">
+                <div class="oc-body-meta">
+                  <div class="oc-meta-item"><span class="mono-eyebrow">COMPUTE</span><span>Cloudflare Workers + Workers AI Streaming</span></div>
+                  <div class="oc-meta-item"><span class="mono-eyebrow">MATH ENGINE</span><span>astronomy-engine (JPL/VSOP87 · True Lahiri)</span></div>
+                  <div class="oc-meta-item"><span class="mono-eyebrow">STACK</span><span>React 19 · TypeScript · Tailwind v4 · Express 5</span></div>
+                </div>
+                <div class="oc-body-copy">
+                  <p>Combines real astronomical ephemeris calculations across Western Tropical (Whole Sign, Placidus, 90-day transit peaks) and Vedic Sidereal (D1/D9/D10/SR Kundli, 3-level Vimshottari Dasha, 337-bindu Ashtakavarga, Panchang, 36-point Kundli Milan) charts.</p>
+                  <p>Pairs a full 78-card SVG Tarot deck with multi-provider AI synthesis (Workers AI, Gemini, OpenAI-compatible, or deterministic local engine fallback), worldwide historical-DST geocoding, and SSRF/CSP hardening.</p>
+                  <div class="oc-links">
+                    <a href="https://astrumoracle.sk17.workers.dev" target="_blank" rel="noreferrer" class="oc-btn">Live Demo ↗</a>
+                    <a href="https://github.com/suryakrishna17/AstrumOracle" target="_blank" rel="noreferrer" class="oc-btn oc-btn-outline">GitHub Repo ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 05: EV FaultGuard -->
+          <article class="oc-card" data-cat="edge ai" data-watermark="ESP">
+            <button class="oc-trigger" type="button" aria-expanded="false" aria-controls="oc-body-5">
+              <div class="oc-bg"><div class="oc-fill"></div></div>
+              <span class="oc-icon" aria-hidden="true">
+                <span class="oc-bar-h"></span>
+                <span class="oc-bar-v"></span>
+              </span>
+              <div class="oc-grid">
+                <div class="oc-left">
+                  <div class="oc-num oc-num-sm">ESP32</div>
+                  <div class="oc-cap">bit-verified C++ edge anomaly inference</div>
+                </div>
+                <div class="oc-right">
+                  <div class="oc-label">CASE STUDY 05 // EDGE TELEMETRY</div>
+                  <h3 class="oc-title">EV FaultGuard — Battery monitoring &amp; fault detection.</h3>
+                </div>
+              </div>
+            </button>
+            <div class="oc-body" id="oc-body-5" hidden>
+              <div class="oc-watermark" aria-hidden="true">ESP</div>
+              <div class="oc-body-grid">
+                <div class="oc-body-meta">
+                  <div class="oc-meta-item"><span class="mono-eyebrow">HARDWARE</span><span>ESP32 C++ (esp32_model_data.h) · Wi-Fi / USB Serial</span></div>
+                  <div class="oc-meta-item"><span class="mono-eyebrow">MODELS</span><span>Isolation Forest (6-class RF &amp; XGBoost diagnosis)</span></div>
+                  <div class="oc-meta-item"><span class="mono-eyebrow">ACADEMIC</span><span>5th Sem Mini Project · BMSCE · SDG 7 (Sep–Dec 2026)</span></div>
+                </div>
+                <div class="oc-body-copy">
+                  <p>Team mini project at BMSCE (with Saachi R Katti, Rohan Raghu Prasad &amp; Rudra Singh, guided by Dr. Umadevi V) targeting EV battery thermal and electrical fault screening across 6 fault classes (Normal, High Temp, Over/Undervoltage, High Current, Hot Environment).</p>
+                  <p>Pairs a zero-dependency C++ Isolation Forest header on ESP32 (verified for bit-level decision parity) with server-side Random Forest &amp; XGBoost diagnostics, live Wi-Fi/Serial BMS telemetry ingestion, guarded unsupervised retraining with baseline rollback, and a 24-page LaTeX/PDF report &amp; 18-slide deck.</p>
+                  <div class="oc-links">
+                    <a href="https://github.com/suryakrishna17/Mini_Project" target="_blank" rel="noreferrer" class="oc-btn oc-btn-outline">GitHub Repo ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 06: ResQNet -->
+          <article class="oc-card" data-cat="fullstack ai" data-watermark="SOS">
+            <button class="oc-trigger" type="button" aria-expanded="false" aria-controls="oc-body-6">
+              <div class="oc-bg"><div class="oc-fill"></div></div>
+              <span class="oc-icon" aria-hidden="true">
+                <span class="oc-bar-h"></span>
+                <span class="oc-bar-v"></span>
+              </span>
+              <div class="oc-grid">
+                <div class="oc-left">
+                  <div class="oc-num oc-num-sm">SOS</div>
+                  <div class="oc-cap">voice-triggered offline-first dispatch</div>
+                </div>
+                <div class="oc-right">
+                  <div class="oc-label">CASE STUDY 06 // DISASTER RESPONSE</div>
+                  <h3 class="oc-title">ResQNet — Cross-platform emergency coordination app.</h3>
+                </div>
+              </div>
+            </button>
+            <div class="oc-body" id="oc-body-6" hidden>
+              <div class="oc-watermark" aria-hidden="true">SOS</div>
+              <div class="oc-body-grid">
+                <div class="oc-body-meta">
+                  <div class="oc-meta-item"><span class="mono-eyebrow">PLATFORM</span><span>React 18 · Vite · Leaflet Maps · Capacitor v7 APK</span></div>
+                  <div class="oc-meta-item"><span class="mono-eyebrow">FEATURES</span><span>8 SOS Categories · EN/HI/TA · Voice Commands</span></div>
+                  <div class="oc-meta-item"><span class="mono-eyebrow">BACKEND</span><span>Offline Queue + Auto-Sync · Optional Firebase/FCM</span></div>
+                </div>
+                <div class="oc-body-copy">
+                  <p>Cross-platform disaster response and emergency network convertible to an Android APK via Capacitor v7. Supports one-tap &amp; voice-triggered SOS (<code>"Send SOS"</code>, <code>"Find shelter"</code>, <code>"Call ambulance"</code>), live OpenStreetMap hazard layers, crowdsourced hazard voting, Low Power Mode, and English/Hindi/Tamil switching.</p>
+                  <p>Queues SOS alerts and incident reports locally when offline with automatic reconnect sync, pairs a field rescue dashboard and emergency broadcast feed with a rule-based first-aid chatbot and simulated damage-severity assessment workflow.</p>
+                  <div class="oc-links">
+                    <a href="https://github.com/suryakrishna17/ResQNet" target="_blank" rel="noreferrer" class="oc-btn oc-btn-outline">GitHub Repo ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Secondary Archive Strip -->
+        <div class="archive-strip">
+          <div class="archive-item">
+            <span class="mono-eyebrow eyebrow-gold">ARCHIVE // 07</span>
+            <h4>Indriya</h4>
+            <p>Inclusive AI classroom platform for Deaf &amp; Blind students with real-time ISL gloss generation, Braille, TTS, WebSockets &amp; 250+ animation assets.</p>
+          </div>
+          <div class="archive-item">
+            <span class="mono-eyebrow eyebrow-gold">ARCHIVE // 08</span>
+            <h4>Heritage Hands</h4>
+            <p>GenAI e-commerce marketplace empowering local artisans with multilingual cataloging across 6+ Indian languages via Google Gemini &amp; Cloud Vision.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Credentials -->
+    <section class="section-intel" id="experience">
+      <div class="container">
+        <div class="dash-row dash-right intel-dash" aria-hidden="true"><span class="dash"></span></div>
+        <h2 class="section-heading">Experience, leadership &amp; credentials.</h2>
+
+        <div class="intel-grid">
+          <article class="intel-card">
+            <span class="mono-eyebrow eyebrow-gold">SEP 2026 – NOV 2026 // SIEMENS</span>
+            <h3>Intern, SIRP — Smart Energy Grids</h3>
+            <ul class="intel-list">
+              <li>Built a multi-agent Python AI system for autonomous fault detection and load balancing across smart energy grids — coordinating monitoring/forecasting, diagnostic, response planning, and safety supervisor agents.</li>
+              <li>Delivered <strong>GridWatch</strong>, a Mendix application for automated power-grid fault detection and technician dispatch.</li>
+            </ul>
+          </article>
+
+          <article class="intel-card">
+            <span class="mono-eyebrow eyebrow-gold">LEADERSHIP // BMSCE</span>
+            <h3>President @ CodeIO &amp; Organizer</h3>
+            <ul class="intel-list">
+              <li>Leading a <strong>50-member technical society</strong> driving strategy, workshops, and engineering initiatives at B.M.S. College of Engineering.</li>
+              <li>Organized <strong>Databricks Hackathon</strong> and <strong>Open BLR Hackathon</strong> (24-hour event, 200+ participants, ₹3 Lakh prize pool).</li>
+              <li>Serving as <strong>Placement Coordinator</strong> bridging students, faculty, and recruiters.</li>
+            </ul>
+          </article>
+
+          <article class="intel-card intel-card-wide" id="credentials">
+            <span class="mono-eyebrow eyebrow-gold">VERIFIED CERTIFICATIONS // 05</span>
+            <div class="cert-grid">
+              <div class="cert-item"><span class="cert-idx">01</span><strong>Machine Learning Professional</strong><span>RapidMiner · Siemens</span></div>
+              <div class="cert-item"><span class="cert-idx">02</span><strong>Data Engineering Professional</strong><span>RapidMiner · Siemens</span></div>
+              <div class="cert-item"><span class="cert-idx">03</span><strong>Mendix Rapid Developer</strong><span>Mendix · Siemens</span></div>
+              <div class="cert-item"><span class="cert-idx">04</span><strong>GenAI Apps with Gemini &amp; Streamlit</strong><span>Google Cloud</span></div>
+              <div class="cert-item"><span class="cert-idx">05</span><strong>Analyze Images with Cloud Vision API</strong><span>Google Cloud</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Bleed Inspect / Live Apps Trigger (matching greater.co .section-video) -->
+    <section class="section-video" aria-label="Inspect developer profile and live deployments">
+      <div class="video-backdrop" aria-hidden="true">
+        <div class="video-grid-lines"></div>
+        <div class="video-caption-tl mono-eyebrow">SYS.PROFILE // SURYAKRISHNA17</div>
+        <div class="video-caption-br mono-eyebrow">4 LIVE PRODUCTION APPS · BENGALURU, IN</div>
+      </div>
+      <button class="video-play" id="open-console" type="button" aria-label="Open live deployments and profile console">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+      </button>
+    </section>
+  </main>
+
+  <!-- Footer (matching greater.co .footer with oversized cropped wordmark) -->
+  <footer class="footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <a href="#hero" class="footer-mark" aria-label="Back to top">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M4 6H22L28 12V26H10L4 20V6Z" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M10 12H22M10 16H19M10 20H16" stroke="#EFC340" stroke-width="1.5"/>
+            <circle cx="22" cy="20" r="2" fill="#91E4BA"/>
+          </svg>
+        </a>
+
+        <ul class="footer-links">
+          <li><a href="mailto:suryakrishnalko@gmail.com" id="copy-email-link">/ Email</a></li>
+          <li><a href="https://github.com/suryakrishna17" target="_blank" rel="noreferrer">/ GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/surya-krishna17" target="_blank" rel="noreferrer">/ LinkedIn</a></li>
+          <li><button type="button" class="footer-link-btn" id="footer-apps-btn">/ Live Apps</button></li>
+          <li><a href="#hero">/ Top</a></li>
+        </ul>
+
+        <p class="footer-legal">© 2026 Surya Krishna. B.E. CSE @ B.M.S. College of Engineering, Bengaluru. Open to SWE &amp; AI/ML Internships.</p>
+      </div>
+
+      <div class="footer-wordmark-wrap" aria-hidden="true">
+        <span class="footer-wordmark">Surya</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Frosted Console Modal (matching greater.co .cs-wrap) -->
+  <div class="cs-backdrop" id="cs-backdrop" hidden>
+    <div class="cs-wrap" role="dialog" aria-modal="true" aria-labelledby="cs-title">
+      <div class="cs-header">
+        <span class="mono-eyebrow eyebrow-gold" id="cs-title">WHOAMI.TS // LIVE PRODUCTION APPS</span>
+        <button class="cs-close" id="cs-close" type="button" aria-label="Close modal">×</button>
+      </div>
+      <div class="cs-body">
+        <pre class="cs-code"><code><span class="tk-kw">const</span> surya = {
+  location: <span class="tk-str">"Bengaluru, Karnataka, India"</span>,
+  education: <span class="tk-str">"B.E. CSE @ BMSCE (CGPA: 9.5 / 10.0)"</span>,
+  experience: <span class="tk-str">"Intern, SIRP @ Siemens (Sep–Nov 2026)"</span>,
+  leadership: <span class="tk-str">"President @ CodeIO (50 members)"</span>,
+  email: <span class="tk-str">"suryakrishnalko@gmail.com"</span>,
+  focus: [
+    <span class="tk-str">"Agentic &amp; Regulatory AI"</span>,
+    <span class="tk-str">"Clinical Speech DSP &amp; Edge-AI"</span>,
+    <span class="tk-str">"Pure-JVM &amp; Cloudflare Workers"</span>
+  ]
+};</code></pre>
+        <div class="cs-apps">
+          <a href="https://veriscope-pi.vercel.app" target="_blank" rel="noreferrer" class="cs-app-row">
+            <span class="cs-app-idx">01</span><span><strong>VeriScope</strong> — AICTE Regulatory AI Copilot</span><span class="cs-app-url">veriscope-pi.vercel.app ↗</span>
+          </a>
+          <a href="https://speak-sense-eight.vercel.app" target="_blank" rel="noreferrer" class="cs-app-row">
+            <span class="cs-app-idx">02</span><span><strong>SpeakSense v3.2</strong> — 86-Feature Speech Diagnostics</span><span class="cs-app-url">speak-sense-eight.vercel.app ↗</span>
+          </a>
+          <a href="https://javahire-job-portal.onrender.com" target="_blank" rel="noreferrer" class="cs-app-row">
+            <span class="cs-app-idx">03</span><span><strong>JavaHire</strong> — 100% Pure-Java Job Portal</span><span class="cs-app-url">javahire-job-portal.onrender.com ↗</span>
+          </a>
+          <a href="https://astrumoracle.sk17.workers.dev" target="_blank" rel="noreferrer" class="cs-app-row">
+            <span class="cs-app-idx">04</span><span><strong>AstrumOracle</strong> — Astrology &amp; Tarot Observatory</span><span class="cs-app-url">astrumoracle.sk17.workers.dev ↗</span>
+          </a>
+        </div>
+        <div class="cs-footer-actions">
+          <button type="button" class="btn-sharp btn-primary" id="copy-email-btn">Copy Email Address</button>
+          <a href="https://github.com/suryakrishna17" target="_blank" rel="noreferrer" class="btn-sharp btn-ghost">Open GitHub Profile ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
